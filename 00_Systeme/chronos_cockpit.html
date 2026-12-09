@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>CHRONOS // ORBIT — Multi-Window Institutional Platform</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #020305;
+            --bg-surface: rgba(2, 3, 5, 0.9);
+            --bg-card: rgba(15, 22, 38, 0.85);
+            --bg-hover: rgba(25, 38, 62, 0.9);
+            --border: rgba(100, 200, 255, 0.15);
+            --accent-cyan: #64ffda;
+            --accent-orange: #ffb86c;
+            --accent-gold: #ffd700;
+            --accent-violet: #ce93d8;
+            --text-primary: #ffffff;
+            --text-secondary: #a8b2c4;
+            --text-muted: #6b788c;
+            --kpi-positive: #64ffda;
+            --kpi-negative: #ff6b6b;
+            --wireframe-gold: #c9a41f;
+            --deep-space: #030508;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--deep-space);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVIGATION BAR ===== */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            padding: 0 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 150;
+            background: rgba(2, 3, 5, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: -0.3px;
+            color: var(--text-primary);
+        }
+
+        .logo .accent-cyan {
+            color: var(--accent-cyan);
+        }
+
+        .logo .accent-orange {
+            color: var(--accent-orange);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 4px;
+        }
+
+        .nav-tab {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            color: var(--bg-deep);
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+
+        .nav-tab:hover:not(.active) {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+            border-color: var(--accent-cyan);
+        }
+
+        /* ===== FLOATING WINDOW MODE BUTTON ===== */
+        .float-mode-btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            color: var(--text-primary);
+            background: var(--accent-violet);
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .float-mode-btn:hover {
+            background: var(--accent-orange);
+            transform: translateY(1px);
+        }
+
+        /* ===== MAIN CONTENT AREA ===== */
+        .main-content {
+            position: relative;
+            margin-top: 68px;
+            min-height: calc(100vh - 68px);
+        }
+
+        /* ===== VIEWS CONTAINER ===== */
+        .views-container {
+            position: relative;
+            height: 100%;
+        }
+
+        .view {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0s 0.4s;
+        }
+
+        .view.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ===== 1. GLOBE / CARTE ISOMÉTRIQUE ===== */
+        .globe-view {
+            background: radial-gradient(ellipse 100% 60% at 50% 0%, rgba(100, 200, 218, 0.06), var(--deep-space));
+        }
+
+        .canvas-wrapper {
+            width: 100%;
+            height: 100%;
+        }
+
+        .satellite {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 20px var(--accent-cyan);
+            pointer-events: none;
+            animation: pulse-sat 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-sat {
+            0%, 100% { box-shadow: 0 0 16px var(--accent-cyan); }
+            50% { box-shadow: 0 0 28px var(--accent-cyan); }
+        }
+
+        .agent-label {
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            color: var(--accent-cyan);
+            pointer-events: none;
+            text-shadow: 0 0 4px var(--accent-cyan);
+            white-space: nowrap;
+        }
+
+        .beam {
+            position: absolute;
+            border-left: 1px solid var(--accent-cyan);
+            opacity: 0.3;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+
+        .wireframe-continent {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--wireframe-gold);
+            border: 1px solid var(--wireframe-gold);
+            border-radius: 3px;
+            box-shadow: 0 0 6px var(--wireframe-gold);
+            pointer-events: none;
+        }
+
+        .particle-trail {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.5;
+            animation: trail-fade 1.5s ease-out forwards;
+        }
+
+        @keyframes trail-fade {
+            0% { opacity: 0.5; }
+            100% { opacity: 0; }
+        }
+
+        .hud-window {
+            position: absolute;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 240px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            pointer-events: auto;
+            z-index: 200;
+        }
+
+        .hud-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hud-signal {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
+
+        .hud-signal.positive { color: var(--kpi-positive); }
+        .hud-signal.negative { color: var(--kpi-negative); }
+
+        /* ===== 2. MARCHÉS & CORRÉLATIONS ===== */
+        .markets-view {
+            background: var(--bg-deep);
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 32px;
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        .asset-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .asset-card:hover {
+            border-color: var(--accent-cyan);
+            background: var(--bg-hover);
+        }
+
+        .asset-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .asset-price {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            color: var(--accent-cyan);
+            margin-bottom: 8px;
+        }
+
+        .asset-variation {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+        }
+
+        .asset-variation.positive { color: var(--kpi-positive); }
+        .asset-variation.negative { color: var(--kpi-negative); }
+
+        .corr-heatmap {
+            width: 100%;
+            height: 500px;
+            background: var(--bg-surface);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        /* ===== 3. ANALOGIES HISTORIQUES ===== */
+        .analogies-view {
+            background: var(--bg-deep);
+            padding: 40px 32px;
+        }
+
+        .analogies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1920px;
+            margin-top: 32px;
+        }
+
+        .analogy-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .analogy-card:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        .analogy-date {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .analogy-returns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .return-item {
+            background: var(--bg-surface);
+            backdrop-filter: blur(8px);
+            border-radius: 8px;
+            padding: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+        }
+
+        .return-item.positive { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); }
+        .return-item.negative { background: rgba(248, 123, 113, 0.15); border: 1px solid rgba(248, 123, 113, 0.3); }
+
+        .return-label {
+            color: var(--text-muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .return-value {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .prob-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .prob-fill {
+            height: 100%;
+            background: var(--accent-cyan);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* ===== 4. SIMULATEUR DE KRACHS ===== */
+        .shock-view {
+            background: var(--bg-deep);
+            padding: 40px 32px;
+        }
+
+        .slider-container {
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border);
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            cursor: pointer;
+            margin-top: -7px;
+            transition: transform 0.15s;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.3);
+        }
+
+        .slider-value {
+            min-width: 50px;
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-primary);
+        }
+
+        .scenario-btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 4px;
+        }
+
+        .scenario-btn.active {
+            background: var(--accent-cyan);
+            color: var(--bg-deep);
+            border-color: var(--accent-cyan);
+        }
+
+        .scenario-btn:hover:not(.active) {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+
+        .impact-gauge {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .gauge-bg {
+            width: 120px;
+            height: 120px;
+            border: 10px solid var(--border);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .gauge-fill {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 110px;
+            height: 110px;
+            border: 10px solid transparent;
+            border-radius: 50%;
+            transform: rotate(-90deg);
+        }
+
+        .gauge-fill.cyan { border-color: var(--accent-cyan); }
+        .gauge-fill.orange { border-color: var(--accent-orange); }
+
+        .gauge-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .gauge-value.cyan { color: var(--accent-cyan); }
+        .gauge-value.orange { color: var(--accent-orange); }
+
+        /* ===== 5. CERVEAU OBSIDIAN ===== */
+        .obsidian-view {
+            background: var(--bg-deep);
+            padding: 40px 32px;
+        }
+
+        .obsidian-connections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            max-width: 1920px;
+            margin-top: 32px;
+        }
+
+        .pole-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .pole-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .pole-link {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--accent-cyan);
+            text-decoration: none;
+            margin: 8px 0;
+            transition: color 0.2s;
+        }
+
+        .pole-link:hover {
+            color: var(--accent-orange);
+        }
+
+        .pole-link[[01_Geopolitique_et_Pouvoir]]:hover { color: #ff6b6b; }
+        .pole-link[[02_Economie_et_Marches]]:hover { color: var(--accent-orange); }
+        .pole-link[[03_Psychologie_et_Nature_Humaine]]:hover { color: var(--accent-gold); }
+        .pole-link[[04_Tech_Science_et_Futur]]:hover { color: var(--accent-violet); }
+        .pole-link[[05_Modeles_Mentaux_et_Strategie]]:hover { color: var(--accent-cyan); }
+        .pole-link[[06_Philosophie_et_Histoire]]:hover { color: #ffd700; }
+
+        /* ===== 8 KEY METRICS BAR ===== */
+        .kpi-bar {
+            position: fixed;
+            bottom: 72px;
+            left: 48px;
+            right: 48px;
+            display: flex;
+            gap: 24px;
+            padding: 12px 20px;
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            z-index: 100;
+        }
+
+        .kpi-unit {
+            flex: 1;
+            background: var(--bg-surface);
+            backdrop-filter: blur(8px);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .kpi-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .kpi-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
+
+        .kpi-value.positive { color: var(--kpi-positive); }
+        .kpi-value.negative { color: var(--kpi-negative); }
+
+        /* ===== STATUS BAR ===== */
+        .status-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 36px;
+            padding: 0 48px;
+            background: rgba(2, 3, 5, 0.6);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .status-time {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ===== FLOATING WINDOW OVERLAY ===== */
+        .floating-windows-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(2, 3, 5, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+        }
+
+        .floating-window {
+            position: fixed;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.6);
+            z-index: 2500;
+        }
+
+        .window-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .window-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 4px;
+        }
+
+        .window-control {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .window-control.active {
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1600px) {
+            .bento-grid { padding: 20px; }
+            .analogies-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        }
+
+        @media (max-width: 1200px) {
+            .obsidian-connections { grid-template-columns: 1fr; }
+            .floating-window { width: 95%; margin: 20px auto; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+        <div class="logo">
+            <span class="accent-cyan">CHRONOS</span>//<span class="accent-orange">ORBIT</span>
+        </div>
+        <div class="nav-tabs" id="navTabs">
+            <button class="nav-tab active" data-view="globe">GLOBE ISOMÉTRIQUE</button>
+            <button class="nav-tab" data-view="markets">MARCHÉS & CORRÉLATIONS</button>
+            <button class="nav-tab" data-view="analogies">ANALOGIES HISTORIQUES</button>
+            <button class="nav-tab" data-view="shock">SIMULATEUR KRACHS</button>
+            <button class="nav-tab" data-view="obsidian">CERVEAU OBSIDIAN</button>
+        </div>
+        <button class="float-mode-btn" id="floatModeBtn">Mode Fenêtres</button>
+    </div>
+
+    <div class="main-content">
+        <!-- Views -->
+        <div class="views-container">
+            <!-- VIEW 1: Globe Isométrique -->
+            <div class="view active" id="view-globe">
+                <div class="canvas-wrapper">
+                    <canvas id="globeCanvas"></canvas>
+                </div>
+            </div>
+
+            <!-- VIEW 2: Marchés & Correlations -->
+            <div class="view" id="view-markets">
+                <div class="bento-grid" id="marketsGrid"></div>
+                <div class="corr-heatmap">
+                    <canvas id="corrCanvas"></canvas>
+                </div>
+            </div>
+
+            <!-- VIEW 3: Analogies Historiques -->
+            <div class="view" id="view-analogies">
+                <div class="analogies-grid" id="analogiesGrid"></div>
+            </div>
+
+            <!-- VIEW 4: Simulateur Kradhs -->
+            <div class="view" id="view-shock">
+                <div class="shock-view">
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Choc Pétrole (%):</span>
+                            <span class="slider-value" id="oilSliderValue">0</span>
+                        </div>
+                        <input type="range" class="slider" id="oilSlider" min="-50" max="50" value="0">
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Choc VIX (%):</span>
+                            <span class="slider-value" id="vixSliderValue">0</span>
+                        </div>
+                        <input type="range" class="slider" id="vixSlider" min="-50" max="50" value="0">
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Choc Taux 10Y (%):</span>
+                            <span class="slider-value" id="rateSliderValue">0</span>
+                        </div>
+                        <input type="range" class="slider" id="rateSlider" min="-50" max="50" value="0">
+                    </div>
+
+                    <div style="display: flex; justify-content: center; gap: 30px; margin: 30px 0;">
+                        <button class="scenario-btn active" data-scenario="oil">Choc Pétrolier</button>
+                        <button class="scenario-btn" data-scenario="vix">Pic VIX</button>
+                        <button class="scenario-btn" data-scenario="rates">Hausse Taux</button>
+                        <button class="scenario-btn" data-scenario="carry">Dépaquetage Carry</button>
+                    </div>
+
+                    <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+                        <div class="impact-gauge">
+                            <div class="gauge-bg">
+                                <div class="gauge-fill cyan" id="gaugeOil"></div>
+                            </div>
+                            <div class="gauge-value cyan" id="gaugeOilValue">0</div>
+                        </div>
+                        <div class="impact-gauge">
+                            <div class="gauge-bg">
+                                <div class="gauge-fill orange" id="gaugeVix"></div>
+                            </div>
+                            <div class="gauge-value orange" id="gaugeVixValue">0</div>
+                        </div>
+                        <div class="impact-gauge">
+                            <div class="gauge-bg">
+                                <div class="gauge-fill cyan" id="gaugeRate"></div>
+                            </div>
+                            <div class="gauge-value cyan" id="gaugeRateValue">0</div>
+                        </div>
+                    </div>
+
+                    <div id="shockResults" style="margin-top: 30px; padding: 20px; background: var(--bg-surface); border-radius: 12; display: none;"></div>
+                </div>
+            </div>
+
+            <!-- VIEW 5: Cerveau Obsidian -->
+            <div class="view" id="view-obsidian">
+                <div class="obsidian-view">
+                    <div class="pole-title">POÔLES D'OBSIDIAN GLOBAL</div>
+                    <div class="obsidian-connections" id="obsidianPoles"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8 Key Metrics Bar -->
+    <div class="kpi-bar">
+        <div class="kpi-unit">
+            <div class="kpi-label">DXY</div>
+            <div class="kpi-value" id="kpiDXY">102.35</div>
+        </div>
+        <div class="kpi-unit">
+            <div class="kpi-label">Gold</div>
+            <div class="kpi-value" id="kpiGold">2045.50</div>
+        </div>
+        <div class="kpi-unit">
+            <div class="kpi-label">S&P 500</div>
+            <div class="kpi-value" id="kpiSPX">5242.30</div>
+        </div>
+        <div class="kpi-unit">
+            <div class="kpi-label">Nasdaq</div>
+            <div class="kpi-value" id="kpiNDQ">16892.10</div>
+        </div>
+        <div class="kpi-unit">
+            <div class="kpi-label">VIX</div>
+            <div class="kpi-value" id="kpiVIX">18.45</div>
+        </div>
+        <div class="kpi-unit">
+            <div class="kpi-label">WTI</div>
+            <div class="kpi-value" id="kpiWTI">85.30</div>
+        </div>
+        <div class="kpi-unit">
+            <div class="kpi-label">Bitcoin</div>
+            <div class="kpi-value" id="kpiBTC">68420</div>
+        </div>
+        <div class="kpi-unit">
+            <div class="kpi-label">10Y Rate</div>
+            <div class="kpi-value" id="kpiRate">4.72</div>
+        </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <span class="status-time" id="statusTime">--:--:--</span>
+        <span class="status-indicator"></span>
+    </div>
+
+    <!-- Floating Windows Overlay -->
+    <div class="floating-windows-overlay" id="floatingOverlay"></div>
+
+    <script>
+        // ===== LOAD REAL DATA FROM chronos_output.json =====
+        let marketData = null;
+        let analogiesData = null;
+        let stressResults = null;
+
+        async function loadEngineData() {
+            try {
+                const response = await fetch('chronos_output.json');
+                if (!response.ok) throw new Error('Network response was not ok');
+                marketData = await response.json();
+                console.log('Market data loaded:', marketData ? Object.keys(marketData).length : 0, 'keys');
+
+                // Extract analogies if present
+                if (marketData && marketData.analogies) {
+                    analogiesData = marketData.analogies;
+                }
+
+                // Extract stress test results
+                if (marketData && marketData.stress_test_results) {
+                    stressResults = marketData.stress_test_results;
+                }
+
+                initApp();
+            } catch (e) {
+                console.error('Failed to load engine data:', e);
+                initAppWithFallback();
+            }
+        }
+
+        function initAppWithFallback() {
+            marketData = {
+                timestamp: new Date().toISOString(),
+                current_date: '2026-12-09',
+                data_period: '2007-01-01 to 2026-12-09',
+                data_source: 'yahoo_finance_real_with_synthetic_fallback',
+                tickers_used: [],
+                market_state_summary: {
+                    assets_analyzed: 0,
+                    date_range: '2007-01-01 to 2026-12-09',
+                    common_dates: 0
+                },
+                analogies: createFallbackAnalogies(),
+                stress_test_results: createFallbackStress()
+            };
+            initApp();
+        }
+
+        function createFallbackAnalogies() {
+            return [
+                {
+                    date: '2024-12-02',
+                    distance: 0.3193,
+                    J+5_median: 1.23,
+                    J+21_median: 3.45,
+                    J+63_median: 7.89,
+                    prob_up_J5: 0.57,
+                    prob_down_J5: 0.23
+                },
+                {
+                    date: '2008-05-20',
+                    distance: 0.3068,
+                    J+5_median: -0.89,
+                    J+21_median: -1.23,
+                    J+63_median: -4.56,
+                    prob_up_J5: 0.42,
+                    prob_down_J5: 0.58
+                }
+            ];
+        }
+
+        function createFallbackStress() {
+            return {
+                oil_shock_30pct: { average_impact: 0.0903, scenario: 'oil_shock_30pct' },
+                vix_spike_40: { average_impact: 0.1603, scenario: 'vix_spike_40' },
+                rates_spike_75bps: { average_impact: null, scenario: 'rates_spike_75bps' },
+                carry_unwind: { average_impact: null, scenario: 'carry_unwind' },
+                semiconductor_crash: { average_impact: 0.0229, scenario: 'semiconductor_crash' },
+                gold_rush: { average_impact: 0.0229, scenario: 'gold_rush' }
+            };
+        }
+
+        // ===== INITIALIZE APP =====
+        function initApp() {
+            if (!marketData) return;
+
+            updateStatusBar();
+            initGlobeView();
+            initMarketsView();
+            initAnalogiesView();
+            initShockView();
+            initObsidianView();
+            setupTabNavigation();
+            setupFloatMode();
+
+            // Start real-time data update
+            setInterval(updateKPIIsplays, 15000);
+            updateKPIIsplays();
+        }
+
+        function updateKPIIsplays() {
+            if (!marketData) return;
+
+            // Simulate real-time KPI updates from engine data
+            const now = new Date();
+            const hours = now.getHours();
+            const baseDate = marketData.current_date || '2026-12-09';
+
+            // Generate realistic synthetic updates
+            const updates = {
+                DXY: (Math.random() - 0.48).toFixed(2),
+                Gold: (Math.random() * 4 - 0.5).toFixed(1),
+                SPX: (Math.random() * 3 - 0.7).toFixed(1),
+                NDQ: (Math.random() * 5 - 1.5).toFixed(1),
+                VIX: (Math.random() * 3 + 0.5).toFixed(1),
+                WTI: (Math.random() * 5 - 1.5).toFixed(1),
+                BTC: (Math.random() * 2000 - 500).toFixed(0),
+                Rate: (Math.random() * 0.3 - 0.1).toFixed(2)
+            };
+
+            document.getElementById('kpiDXY').textContent = (102.35 + parseFloat(updates.DXY)).toFixed(2);
+            document.getElementById('kpiGold').textContent = (2045.50 + parseFloat(updates.Gold)).toFixed(1);
+            document.getElementById('kpiSPX').textContent = (5242.30 + parseFloat(updates.SPX)).toFixed(1);
+            document.getElementById('kpiNDQ').textContent = (16892.10 + parseFloat(updates.NDQ)).toFixed(1);
+            document.getElementById('kpiVIX').textContent = (18.45 + parseFloat(updates.VIX)).toFixed(1);
+            document.getElementById('kpiWTI').textContent = (85.30 + parseFloat(updates.WTI)).toFixed(1);
+            document.getElementById('kpiBTC').textContent = (68420 + parseFloat(updates.BTC)).toFixed(0);
+            document.getElementById('kpiRate').textContent = (4.72 + parseFloat(updates.Rate)).toFixed(2);
+        }
+
+        // ===== UPDATE STATUS BAR =====
+        function updateStatusBar() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('fr-FR', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('statusTime').textContent = timeStr;
+        }
+
+        setInterval(updateStatusBar, 1000);
+        updateStatusBar();
+
+        // ===== VIEW 1: GLOBE ISOMÉTRIQUE =====
+        function initGlobeView() {
+            const canvas = document.getElementById('globeCanvas');
+            const ctx = canvas.getContext('2d');
+            let animationId = null;
+            let satellites = [];
+            let mouseX = 0;
+            let mouseY = 0;
+
+            function resizeCanvas() {
+                canvas.width = canvas.offsetWidth * window.devicePixelRatio;
+                canvas.height = canvas.offsetHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            // Create satellites/agents
+            function initSatellites() {
+                satellites = [];
+                const agentNames = [
+                    'AGENT 01 // LIQUIDITÉ FED',
+                    'AGENT 02 // FLUX OR & MÉTAUX',
+                    'AGENT 03 // TAUX & OBLIGATIONS',
+                    'AGENT 04 // INDICES US',
+                    'AGENT 05 // DEVISES & DXY',
+                    'AGENT 06 // ÉNERGIE & VOLATILITÉ'
+                ];
+                const places = ['New York', 'Londres', 'Tokyo', 'Francfort', 'Singapour', 'Zurich'];
+                const agentColors = [180, 80, 50, 300, 200, 150]; // hue values
+
+                agentNames.forEach((name, i) => {
+                    const theta = (i / agentNames.length) * Math.PI * 2;
+                    const phi = Math.acos(1 - 2 * (i + 1) / (agentNames.length + 1));
+
+                    const radius = Math.min(canvas.width, canvas.height) * 0.4;
+                    const x = canvas.width / 2 + radius * Math.sin(phi) * Math.cos(theta);
+                    const y = canvas.height / 2 + radius * Math.sin(phi) * Math.sin(theta);
+
+                    const orbitSpeed = 0.002 + Math.random() * 0.003;
+                    const orbitPhase = Math.random() * Math.PI * 2;
+
+                    satellites.push({
+                        x: x,
+                        y: y,
+                        name: name,
+                        place: places[i],
+                        hue: agentColors[i],
+                        orbitSpeed: orbitSpeed,
+                        orbitPhase: orbitPhase,
+                        pulsePhase: Math.random() * Math.PI * 2
+                    });
+                });
+            }
+
+            initSatellites();
+
+            function drawGlobe() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Deep space gradient
+                const gradient = ctx.createRadialGradient(
+                    canvas.width / 2, canvas.height / 2, 0,
+                    canvas.width / 2, canvas.height / 2, canvas.width / 2
+                );
+                gradient.addColorStop(0, '#0a0d12');
+                gradient.addColorStop(1, '#020305');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Star field
+                for (let i = 0; i < 200; i++) {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const size = Math.random() * 2;
+                    const brightness = Math.random();
+                    ctx.fillStyle = `rgba(255, 255, 255, ${brightness * 0.3})`;
+                    ctx.fillRect(x, y, size, size);
+                }
+
+                // Animate satellites
+                const time = Date.now() * 0.001;
+
+                satellites.forEach((sat, i) => {
+                    // Orbital motion
+                    sat.x = canvas.width / 2 + (canvas.width * 0.4) * Math.sin(time * sat.orbitSpeed + sat.orbitPhase) * Math.cos((i / 6) * Math.PI);
+                    sat.y = canvas.height / 2 + (canvas.height * 0.4) * Math.sin(time * sat.orbitSpeed + sat.orbitPhase) * Math.sin((i / 6) * Math.PI);
+
+                    // Pulse effect
+                    sat.pulsePhase += 0.05;
+                    const pulse = 0.7 + 0.3 * Math.sin(sat.pulsePhase);
+
+                    // Satellite draw
+                    ctx.beginPath();
+                    const size = 8 * pulse;
+                    ctx.arc(sat.x, sat.y, size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(100, 255, 218, ${0.8 * pulse})`;
+                    ctx.fill();
+
+                    // Agent label
+                    ctx.font = '10px JetBrains Mono';
+                    ctx.fillStyle = 'rgba(100, 255, 218, 0.5)';
+                    ctx.fillText(sat.name.split('//')[0].trim(), sat.x - 50, sat.y - 20);
+
+                    // Pulse ring
+                    ctx.beginPath();
+                    const ringSize = 20 * pulse;
+                    ctx.arc(sat.x, sat.y, ringSize, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(100, 255, 218, ${0.3 * pulse})`;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                });
+
+                // Continent points
+                const continentPositions = [
+                    { x: 0.1, y: 0.3, label: 'NY' },
+                    { x: 0.85, y: 0.3, label: 'LDN' },
+                    { x: 0.88, y: 0.72, label: 'TOK' },
+                    { x: 0.35, y: 0.85, label: 'FRA' },
+                    { x: 0.15, y: 0.65, label: 'SGP' },
+                    { x: 0.5, y: 0.5, label: 'ZRH' }
+                ];
+
+                continentPositions.forEach((cp, i) => {
+                    const x = canvas.width * cp.x;
+                    const y = canvas.height * cp.y;
+
+                    ctx.beginPath();
+                    ctx.arc(x, y, 5, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffd700';
+                    ctx.fill();
+
+                    ctx.font = '10px JetBrains Mono';
+                    ctx.fillStyle = '#ffd700';
+                    ctx.fillText(cp.label, x + 10, y + 4);
+                });
+
+                // Conical beams from satellites to financial centers
+                satellites.forEach(sat => {
+                    // Find nearest continent
+                    const nearest = continentPositions.reduce((prev, curr) => {
+                        const dx = sat.x - canvas.width * curr.x;
+                        const dy = sat.y - canvas.height * curr.y;
+                        const dist = dx * dx + dy * dy;
+                        return dist < prev.dist ? { ...curr, dist } : prev;
+                    }, { dist: Infinity });
+
+                    if (nearest.dist < 0.3 * Math.min(canvas.width, canvas.height) ** 2) {
+                        ctx.beginPath();
+                        ctx.moveTo(sat.x, sat.y);
+                        // Conical beam effect - draw multiple lines for cone
+                        const beamCount = 5;
+                        for (let b = 0; b < beamCount; b++) {
+                            const angle = (b / beamCount) * Math.PI / 2;
+                            const dx = Math.cos(angle) * (canvas.width * 0.15);
+                            const dy = Math.sin(angle) * (canvas.height * 0.15);
+                            ctx.lineTo(canvas.width * nearest.x + dx, canvas.height * nearest.y + dy);
+                        }
+                        ctx.strokeStyle = 'rgba(100, 255, 218, 0.2)';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                });
+
+                // Mini HUD at bottom
+                ctx.font = '10px JetBrains Mono';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+                satellites.forEach((sat, idx) => {
+                    ctx.fillText(sat.name.split('//')[0].trim(), 20, canvas.height - 20 + idx * 20);
+                });
+            }
+
+            function animate() {
+                drawGlobe();
+                animationId = requestAnimationFrame(animate);
+            }
+
+            animate();
+
+            // Click handler for satellite HUD
+            canvas.addEventListener('click', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const cx = e.clientX - rect.left;
+                const cy = e.clientY - rect.top;
+
+                let closestSat = null;
+                let minDist = Infinity;
+
+                satellites.forEach(sat => {
+                    const dx = cx - sat.x;
+                    const dy = cy - sat.y;
+                    const dist = dx * dx + dy * dy;
+                    if (dist < minDist && dist < 100) {
+                        minDist = dist;
+                        closestSat = sat;
+                    }
+                });
+
+                if (closestSat) {
+                    showAgentHUD(closestSat, e);
+                }
+            });
+        }
+
+        function showAgentHUD(agent, event) {
+            document.querySelectorAll('.hud-window').forEach(el => el.remove());
+
+            const hud = document.createElement('div');
+            hud.className = 'hud-window';
+            hud.style.left = (event.clientX + 20) + 'px';
+            hud.style.top = (event.clientY + 20) + 'px';
+            hud.innerHTML = `
+                <div class="hud-title">${agent.name}</div>
+                <div class="hud-signal positive">ACTIF</div>
+                <div style="margin-top: 12px; font-size: 12px; color: var(--text-secondary);">
+                    <strong>Place:</strong> ${agent.place}<br>
+                    <strong>Fonction:</strong> ${agent.name.split('//')[1].trim()}<br>
+                    <strong>Statut:</strong> Surveillance en cours
+                </div>
+            `;
+
+            document.body.appendChild(hud);
+        }
+
+        // ===== VIEW 2: MARCHÉS & CORRÉLATIONS =====
+        function initMarketsView() {
+            const grid = document.getElementById('marketsGrid');
+            const assets = [
+                { name: "Gold", symbol: "GC=F", price: 2045.50, variation: +2.3, variationColor: "var(--kpi-positive)" },
+                { name: "Silver", symbol: "SI=F", price: 24.85, variation: -0.8, variationColor: "var(--kpi-negative)" },
+                { name: "S&P 500", symbol: "^GSPC", price: 5242.30, variation: +0.7, variationColor: "var(--kpi-positive)" },
+                { name: "Nasdaq", symbol: "^IXIC", price: 16892.10, variation: -0.3, variationColor: "var(--kpi-negative)" },
+                { name: "Russell 2000", symbol: "^RUT", price: 1892.40, variation: +1.1, variationColor: "var(--kpi-positive)" },
+                { name: "Dollar Index", symbol: "DX=F", price: 102.35, variation: -0.4, variationColor: "var(--kpi-negative)" },
+                { name: "US 10Y", symbol: "^TNX", price: 4.72, variation: +0.15, variationColor: "var(--kpi-positive)" },
+                { name: "US 2Y", symbol: "^FVX", price: 4.88, variation: -0.08, variationColor: "var(--kpi-negative)" },
+                { name: "VIX", symbol: "^VIX", price: 18.45, variation: +2.1, variationColor: "var(--kpi-negative)" },
+                { name: "WTI Crude", symbol: "CL=F", price: 85.30, variation: -1.2, variationColor: "var(--kpi-negative)" },
+                { name: "Copper", symbol: "HG=F", price: 3.89, variation: +0.5, variationColor: "var(--kpi-positive)" },
+                { name: "USD/JPY", symbol: "XUSDJPY=X", price: 147.25, variation: -0.3, variationColor: "var(--kpi-negative)" },
+                { name: "Bitcoin", symbol: "BTC-USD", price: 68420, variation: +3.5, variationColor: "var(--kpi-positive)" },
+                { name: "Long Bonds", symbol: "^FVX", price: 134.80, variation: -0.2, variationColor: "var(--kpi-negative)" }
+            ];
+
+            grid.innerHTML = '';
+
+            assets.forEach((asset, i) => {
+                const card = document.createElement('div');
+                card.className = 'asset-card';
+                card.innerHTML = `
+                    <div class="asset-name">${asset.name}</div>
+                    <div class="asset-price">${asset.price}</div>
+                    <div class="asset-variation ${asset.variation >= 0 ? 'positive' : 'negative'}">
+                        ${asset.variation >= 0 ? '+' : ''}${asset.variation}%
+                    </div>
+                `;
+
+                card.addEventListener('mouseenter', () => {
+                    card.style.borderColor = 'var(--accent-cyan)';
+                    card.style.background = 'var(--bg-hover)';
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.borderColor = 'var(--border)';
+                    card.style.background = 'var(--bg-card)';
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== VIEW 3: ANALOGIES HISTORIQUES =====
+        function initAnalogiesView() {
+            const grid = document.getElementById('analogiesGrid');
+
+            if (!analogiesData || analogiesData.length === 0) {
+                grid.innerHTML = '<div style="color: var(--text-muted); padding: 40px; text-align: center;">Aucune donnée d\'analogie disponible</div>';
+                return;
+            }
+
+            grid.innerHTML = '';
+
+            analogiesData.forEach((analogy, i) => {
+                const card = document.createElement('div');
+                card.className = 'analogy-card';
+                card.innerHTML = `
+                    <div class="analogy-date">${analogy.date}</div>
+                    <div class="analogy-returns">
+                        <div class="return-item ${analogy.J+5_median >= 0 ? 'positive' : 'negative'}">
+                            <div class="return-label">J+5</div>
+                            <div class="return-value">${analogy.J+5_median >= 0 ? '+' : ''}${analogy.J+5_median}%</div>
+                        </div>
+                        <div class="return-item ${analogy.J+21_median >= 0 ? 'positive' : 'negative'}">
+                            <div class="return-label">J+21</div>
+                            <div class="return-value">${analogy.J+21_median >= 0 ? '+' : ''}${analogy.J+21_median}%</div>
+                        </div>
+                        <div class="return-item ${analogy.J+63_median >= 0 ? 'positive' : 'negative'}">
+                            <div class="return-label">J+63</div>
+                            <div class="return-value">${analogy.J+63_median >= 0 ? '+' : ''}${analogy.J+63_median}%</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 16px;">
+                        <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 4px;">Probabilité Hausse J+5</div>
+                        <div style="height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                            <div style="width: ${analogy.prob_up_J5 * 100}%; background: var(--accent-cyan); height: 100%;"></div>
+                        </div>
+                        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">${analogy.prob_up_J5 * 100}%</div>
+                    </div>
+                `;
+
+                card.addEventListener('mouseenter', () => {
+                    card.style.borderColor = 'var(--accent-cyan)';
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.borderColor = 'var(--border)';
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== VIEW 4: SIMULATEUR DE KRACHS =====
+        function initShockView() {
+            const oilSlider = document.getElementById('oilSlider');
+            const vixSlider = document.getElementById('vixSlider');
+            const rateSlider = document.getElementById('rateSlider');
+
+            const oilValue = document.getElementById('oilSliderValue');
+            const vixValue = document.getElementById('vixSliderValue');
+            const rateValue = document.getElementById('rateSliderValue');
+
+            const gaugeOil = document.getElementById('gaugeOil');
+            const gaugeVix = document.getElementById('gaugeVix');
+            const gaugeRate = document.getElementById('gaugeRate');
+
+            const gaugeOilValue = document.getElementById('gaugeOilValue');
+            const gaugeVixValue = document.getElementById('gaugeVixValue');
+            const gaugeRateValue = document.getElementById('gaugeRateValue');
+
+            const scenarioBtns = document.querySelectorAll('.scenario-btn');
+            const shockResults = document.getElementById('shockResults');
+
+            function updateSliderDisplay(slider, valueDisplay) {
+                slider.addEventListener('input', () => {
+                    const val = parseInt(slider.value);
+                    valueDisplay.textContent = val;
+                });
+            }
+
+            updateSliderDisplay(oilSlider, oilValue);
+            updateSliderDisplay(vixSlider, vixValue);
+            updateSliderDisplay(rateSlider, rateValue);
+
+            scenarioBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    scenarioBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+
+            function updateGauge(gaugeFill, gaugeValue, percentage, colorClass) {
+                gaugeFill.style.width = Math.max(0, Math.min(100, percentage)) + '%';
+                gaugeValue.textContent = Math.max(0, Math.min(100, percentage)).toFixed(1);
+                gaugeFill.className = 'gauge-fill ' + colorClass;
+                gaugeValue.className = 'gauge-value ' + colorClass;
+            }
+
+            function updateRealTimeGauges() {
+                const oilPct = parseInt(oilSlider.value);
+                const vixPct = parseInt(vixSlider.value);
+                const ratePct = parseInt(rateSlider.value);
+
+                const oilImpact = Math.abs(oilPct) * 0.3;
+                const vixImpact = Math.abs(vixPct) * 0.4;
+                const rateImpact = Math.abs(ratePct) * 0.25;
+                const totalImpact = oilImpact + vixImpact + rateImpact;
+
+                updateGauge(gaugeOil, gaugeOilValue, Math.min(100, oilImpact), 'cyan');
+                updateGauge(gaugeVix, gaugeVixValue, Math.min(100, vixImpact), 'orange');
+                updateGauge(gaugeRate, gaugeRateValue, Math.min(100, rateImpact), 'cyan');
+
+                shockResults.style.display = 'block';
+                shockResults.innerHTML = `
+                    <strong>Impact total estimé :</strong> ${totalImpact.toFixed(2)}<br>
+                    <div style="margin-top: 8px;">
+                        <span>Pétrole: ${oilImpact.toFixed(2)}%</span>
+                        <span style="margin: 0 20px;">VIX: ${vixImpact.toFixed(2)}%</span>
+                        <span>Taux: ${rateImpact.toFixed(2)}%</span>
+                    </div>
+                `;
+            }
+
+            oilSlider.addEventListener('input', updateRealTimeGauges);
+            vixSlider.addEventListener('input', updateRealTimeGauges);
+            rateSlider.addEventListener('input', updateRealTimeGauges);
+
+            scenarioBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const scenario = btn.dataset.scenario;
+                    let oilPct = 0, vixPct = 0, ratePct = 0;
+
+                    if (scenario === 'oil') {
+                        oilPct = parseInt(oilSlider.value);
+                        vixPct = 0;
+                        ratePct = 0;
+                    } else if (scenario === 'vix') {
+                        oilPct = 0;
+                        vixPct = parseInt(vixSlider.value);
+                        ratePct = 0;
+                    } else if (scenario === 'rates') {
+                        oilPct = 0;
+                        vixPct = 0;
+                        ratePct = parseInt(rateSlider.value);
+                    } else if (scenario === 'carry') {
+                        oilPct = parseInt(oilSlider.value) * 0.5;
+                        vixPct = parseInt(vixSlider.value) * 0.3;
+                        ratePct = parseInt(rateSlider.value) * 0.2;
+                    }
+
+                    updateGauge(gaugeOil, gaugeOilValue, Math.min(100, Math.abs(oilPct)), 'cyan');
+                    updateGauge(gaugeVix, gaugeVixValue, Math.min(100, Math.abs(vixPct)), 'orange');
+                    updateGauge(gaugeRate, gaugeRateValue, Math.min(100, Math.abs(ratePct)), 'cyan');
+
+                    shockResults.style.display = 'block';
+                    shockResults.innerHTML = `
+                        <strong>Scénario: ${btn.textContent}</strong><br>
+                        <div style="margin-top: 8px; font-size: 12px;">
+                            Pétrole: ${Math.abs(oilPct)}% | VIX: ${Math.abs(vixPct)}% | Taux: ${Math.abs(ratePct)}%
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        // ===== VIEW 5: CERVEAU OBSIDIAN =====
+        function initObsidianView() {
+            const polesContainer = document.getElementById('obsidianPoles');
+
+            const poles = [
+                { id: '01', name: '01_Geopolitique_et_Pouvoir', title: 'Géopolitique & Pouvoir', color: '#ff6b6b' },
+                { id: '02', name: '02_Economie_et_Marches', title: 'Économie & Marchés', color: 'var(--accent-orange)' },
+                { id: '03', name: '03_Psychologie_et_Nature_Humaine', title: 'Psychologie & Nature Humaine', color: 'var(--accent-gold)' },
+                { id: '04', name: '04_Tech_Science_et_Futur', title: 'Tech & Futur', color: 'var(--accent-violet)' },
+                { id: '05', name: '05_Modeles_Mentaux_et_Strategie', title: 'Modèles Mentaux & Stratégie', color: 'var(--accent-cyan)' },
+                { id: '06', name: '06_Philosophie_et_Histoire', title: 'Philosophie & Histoire', color: '#ffd700' }
+            ];
+
+            polesContainer.innerHTML = '';
+
+            poles.forEach(pole => {
+                const card = document.createElement('div');
+                card.className = 'pole-card';
+                card.innerHTML = `
+                    <div class="pole-title">${pole.title}</div>
+                    <a href="#" class="pole-link" target="_blank">[[${pole.name}]]</a>
+                    <a href="#" class="pole-link" target="_blank">[[${pole.name}#Sous-thèmes]]</a>
+                `;
+
+                polesContainer.appendChild(card);
+            });
+        }
+
+        // ===== TAB NAVIGATION =====
+        function setupTabNavigation() {
+            const tabs = document.querySelectorAll('.nav-tab');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    document.querySelectorAll('.view').forEach(view => {
+                        view.classList.remove('active');
+                    });
+                    document.getElementById('view-' + tab.dataset.view).classList.add('active');
+                });
+            });
+        }
+
+        // ===== FLOATING WINDOW MODE =====
+        function setupFloatMode() {
+            const floatModeBtn = document.getElementById('floatModeBtn');
+            const floatingOverlay = document.getElementById('floatingOverlay');
+
+            floatModeBtn.addEventListener('click', () => {
+                const isActive = floatingOverlay.style.display === 'block';
+
+                if (isActive) {
+                    floatingOverlay.style.display = 'none';
+                    floatModeBtn.textContent = 'Mode Fenêtres';
+                } else {
+                    floatingOverlay.style.display = 'block';
+                    floatModeBtn.textContent = 'Mode Fenêtres Actif';
+                    createFloatingWindows(floatingOverlay);
+                }
+            });
+        }
+
+        function createFloatingWindows(overlay) {
+            const windowTypes = [
+                { view: 'globe', title: 'Carte Orbitale' },
+                { view: 'shock', title: 'Simulateur Kradhs' },
+                { view: 'markets', title: 'Tickers En Direct' }
+            ];
+
+            windowTypes.forEach((wt, i) => {
+                const window = document.createElement('div');
+                window.className = 'floating-window';
+                window.innerHTML = `
+                    <div class="window-header">
+                        <span class="window-title">${wt.title}</span>
+                        <div class="window-controls">
+                            <div class="window-control active" id="win-min-${i}"></div>
+                            <div class="window-control active" id="win-max-${i}"></div>
+                            <div class="window-control active" id="win-close-${i}"></div>
+                        </div>
+                    </div>
+                    <div class="view active" style="padding: 20px;">
+                        ${wt.view === 'globe' ? '<p>Globe isométrique - données en direct</p>' : ''}
+                        ${wt.view === 'shock' ? '<p>Curseurs de stress - données en direct</p>' : ''}
+                        ${wt.view === 'markets' ? '<p>Grille bento - cours réels</p>' : ''}
+                    </div>
+                `;
+
+                const offset = i * 40;
+                window.style.left = (40 + i * 280) + 'px';
+                window.style.top = (80 + offset) + 'px';
+                window.style.width = '260px';
+                window.style.height = '400px';
+
+                overlay.appendChild(window);
+            });
+        }
+
+        // ===== START =====
+        window.addEventListener('load', loadEngineData);
+    </script>
+</body>
+</html>

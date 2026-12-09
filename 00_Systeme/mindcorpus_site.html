@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>MindCorpus - Second Cerveau Universel</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;800&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #05070a;
+            --bg-surface: rgba(5, 7, 10, 0.92);
+            --bg-card: rgba(12, 16, 22, 0.8);
+            --bg-hover: rgba(18, 24, 35, 0.9);
+            --border: rgba(100, 180, 240, 0.18);
+            --accent-cyan: #67e8f9;
+            --accent-gold: #f59e0b;
+            --accent-violet: #a855f6;
+            --accent-pink: #ec4899;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --kpi-positive: #10b981;
+            --kpi-negative: #ef4444;
+            --gradient-start: #0f172a;
+            --gradient-end: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 72px;
+            padding: 0 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 200;
+            background: rgba(5, 7, 10, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 26px;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+        }
+
+        .logo .accent-cyan { color: var(--accent-cyan); }
+        .logo .accent-gold { color: var(--accent-gold); }
+
+        .nav-main {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-main li a {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .nav-main li a:hover {
+            color: var(--accent-cyan);
+            background: rgba(100, 232, 249, 0.12);
+        }
+
+        .nav-main .active a {
+            color: var(--bg-deep);
+            background: var(--accent-cyan);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-ghost {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 6px;
+            color: var(--text-primary);
+            background: transparent;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .btn-primary {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 24px;
+            border-radius: 6px;
+            color: var(--bg-deep);
+            background: var(--accent-cyan);
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(2px);
+            box-shadow: 0 8px 24px rgba(100, 232, 249, 0.3);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 60px 40px;
+            position: relative;
+        }
+
+        .hero .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap 60px;
+            align-items: center;
+            max-width: 1400px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 .accent-cyan { color: var(--accent-cyan); }
+        .hero-content h1 .accent-gold { color: var(--accent-gold); }
+
+        .hero-content h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        /* ===== FEATURES CARDS ===== */
+        .features {
+            padding: 80px 60px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom 60px;
+        }
+
+        .section-header h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 15px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(100, 232, 249, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(100, 232, 249, 0.2), rgba(168, 85, 246, 0.2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent-cyan);
+            fill: none;
+        }
+
+        .feature-card h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* ===== HOW IT WORKS ===== */
+        .workflow {
+            padding: 80px 60px;
+            background: linear-gradient(180deg, var(--bg-surface), var(--bg-deep));
+            position: relative;
+        }
+
+        .workflow::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(100, 232, 249, 0.15), transparent);
+            pointer-events: none;
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .workflow-step {
+            text-align: center;
+            padding: 32px 24px;
+        }
+
+        .workflow-step .number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--bg-deep);
+        }
+
+        .workflow-step h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .workflow-step p {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ===== DOWNLOAD/CTA ===== */
+        .cta {
+            padding: 100px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(100, 232, 249, 0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta .btn-primary {
+            padding: 16px 40px;
+            font-size: 15px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 60px 60px 20px;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 16px;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .footer-bottom {
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            margin-top: 32px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .hero .grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .features {
+                padding: 40px 32px;
+            }
+
+            .workflow {
+                padding: 40px 32px;
+            }
+
+            .workflow-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cta {
+                padding: 60px 32px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                padding: 0 30px;
+            }
+
+            .nav-main {
+                display: none;
+            }
+
+            .hero {
+                padding: 40px 30px 20px;
+            }
+
+            .section-header h3 {
+                font-size: 28px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta h3 {
+                font-size: 32px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="logo">
+            <span class="accent-cyan">Mind</span><span class="accent-gold">Corpus</span>
+        </div>
+        <ul class="nav-main">
+            <li><a href="#" class="active">Accueil</a></li>
+            <li><a href="#features">Fonctionnalités</a></li>
+            <li><a href="#workflow">Workflow</a></li>
+            <li><a href="#download">Télécharger</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#" class="btn-ghost">Essayez gratuitement</a>
+            <a href="#" class="btn-primary">Voir les tarifs</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="grid">
+            <div class="hero-content">
+                <h1>Votre <span class="accent-cyan">second cerveau</span> universel</h3>
+                <h2>Organisez vos pensées, connectez vos idées et déployez votre intelligence à travers n'importe quel domaine. MindCorpus transforme la connaissance fragmentée en insight cohérent.</h2>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">10k+</div>
+                        <div class="stat-label">Utilisateurs actifs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50M+</div>
+                        <div class="stat-label">Notes connectées</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98</div>
+                        <div class="stat-label">% de rétention</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div style="position: relative; width: 100%; height: 500px; border-radius: 24px; overflow: hidden; background: linear-gradient(135deg, var(--bg-surface), var(--bg-deep));">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0;">
+                        <canvas id="brainCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                    </div>
+                    <div style="position: absolute; bottom: 30px; left: 30px; right: auto; max-width: 400px;">
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;">Network density</div>
+                        <div style="width: 200px; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                            <div style="width: 65%; height: 100%; background: var(--accent-cyan); transition: width 1s;"></div>
+                        </div>
+                        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">6.2 avg connections</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h3>Ce qui fait de MindCorpus <span class="accent-gold">l'écosystème</span> ultime</h3>
+            <p>Plus qu'un simple prise de notes — une plateforme pensée pour la façon dont votre esprit fonctionne réellement.</p>
+        </div>
+
+        <div class="features-grid">
+            <!-- Card 1 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2v6a2 2 0 002 2h4a2 2 0 002-2v-6a2 2 0 00-2-2z"/>
+                        <circle cx="2" cy="7" r="2"/><circle cx="6" cy="7" r="2"/><circle cx="14" cy="7" r="2"/><circle cx="18" cy="7" r="2"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 10v6m3-3v6m-3-3v6"/>
+                    </svg>
+                </div>
+                <h4>Réseau de connaissances</h4>
+                <p>Connectez vos notes entre les pôles, les thèmes et les projets. Chaque lien créé renforce votre réseau de connaissance, révélant des motifs que vous n'aviez jamais remarqués.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="1.5">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 7v10M17 7h5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h4>Recherche universelle</h4>
+                <p>Interroguez l'intégralité de votre cerveau à la volée. Recherchez par mot-clé, par filtre de pôle, par date, ou par type de connexion — les résultats apparaissent instantanément.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 4v16M8 21h8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h4>Chronologie intelligente</h4>
+                <p>Visualisez l'évolution de vos idées à travers le temps. La chronologie reconstruit automatiquement le contexte de chaque note, vous permettant de suivre les trajectoires de pensée sur des mois ou des années.</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="1.5">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 7v10M17 7h5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="9" cy="7" r="1.5"/><circle cx="15" cy="7" r="1.5"/>
+                    </svg>
+                </div>
+                <h4>Insights automatiques</h4>
+                <p>L'intelligence intégrée détecte les Redondances, les gaps de connaissance, et les opportunités de synthèse. Recevez des notifications quand vos notes convergent sur un thème nouveau.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section class="workflow" id="workflow">
+        <div class="section-header">
+            <h3>Comment <span class="accent-cyan">fonctionne</span> MindCorpus</h3>
+            <p>Un système en quatre phases pour transformer l'information en sagesse.</p>
+        </div>
+
+        <div class="workflow-grid">
+            <div class="workflow-step">
+                <div class="number">1</div>
+                <h4>Importer</h4>
+                <p>Glissez-déposez vos notes Obsidian, exports Evernote, ou connectez directement votre vault. Tout est importé avec les liens et métadonnées préservés.</p>
+            </div>
+
+            <div class="workflow-step">
+                <div class="number">2</div>
+                <h4>Analyser</h4>
+                <p>L'algorithme de MindCorpus parcourt votre réseau, identifie les clusters, les écarts, et les opportunités de connexion cross-pôle.</p>
+            </div>
+
+            <div class="workflow-step">
+                <div class="number">3</div>
+                <h4>Synthétiser</h4>
+                <p>Générez des résumés automatiques, des insights cross-thématiques, et des cartes de chaleur montrant où votre connaissance est riche ou maigre.</p>
+            </div>
+
+            <div class="workflow-step">
+                <div class="number">4</div>
+                <h4>Grandir</h4>
+                <p>À chaque nouvelle note, votre cerveau s'enrichit. Suivez votre progression, découvrez de nouvelles connexions, et déverrouillez des insights que le pensée linéaire ne peut jamais révéler.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h3>Rejoignez la communauté <span class="accent-gold">des penseurs</span> les plus lucides</h3>
+        <p>Des milliers d'utilisateurs transforment déjà leur façon de penser. Rejoignez la bêta fermée et donnez-nous votre avis sur la prochaine génération de second cerveau.</p>
+        <a href="#" class="btn-primary">Demander l'accès anticipé</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="logo" style="margin-bottom: 24px;">
+                    <span class="accent-cyan">Mind</span><span class="accent-gold">Corpus</span>
+                </div>
+                <p>Une plateforme de second cerveau pour les polymathes, les chercheurs, et tous ceux qui croient que la connaissance s'accumule mieux quand elle est connectée.</p>
+            </div>
+            <div>
+                <h4>Produit</h4>
+                <ul>
+                    <li><a href="#">Fonctionnalités</a></li>
+                    <li><a href="#">Tarification</a></li>
+                    <li><a href="#">Intégrations</a></li>
+                    <li><a href="#">API</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Ressources</h4>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="#">Webinaires</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Société</h4>
+                <ul>
+                    <li><a href="#">À propos</a></li>
+                    <li><a href="#">Carrière</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>2024 MindCorpus · Tous droits réservés · CGU · Politique de confidentialité</p>
+        </div>
+    </footer>
+
+    <!-- ===== BRAIN CANVAS ANIMATION ===== -->
+    <script>
+        // Brain connection network visualization
+        const canvas = document.getElementById('brainCanvas');
+        const ctx = canvas.getContext('2d');
+        let animId = null;
+        let nodes = [];
+        let edges = [];
+        let mousePos = { x: 0, y: 0 };
+        let isPaused = false;
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth || window.innerWidth;
+            canvas.height = 400;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Initialize nodes representing knowledge poles
+        function initNodes() {
+            const poles = [
+                { id: '01', label: 'Géopolitique', x: -150, y: -80 },
+                { id: '02', label: 'Économie', x: 150, y: -80 },
+                { id: '03', label: 'Psychologie', x: -150, y: 80 },
+                { id: '04', label: 'Tech & Futur', x: 150, y: 80 },
+                { id: '05', label: 'Modèles Mentaux', x: 0, y: 0 },
+                { id: '06', label: 'Philosophie', x: 0, y: -160 }
+            ];
+
+            const colors = ['#67e8f9', '#f59e0b', '#a855f6', '#ec4899', #10b981', '#8b5cf6'];
+
+            poles.forEach((pole, i) => {
+                nodes.push({
+                    id: pole.id,
+                    label: pole.label,
+                    x: pole.x,
+                    y: pole.y,
+                    targetX: pole.x,
+                    targetY: pole.y,
+                    hue: colors[i],
+                    isAnchor: i < 5,
+                    pulsePhase: Math.random() * Math.PI * 2
+                });
+            });
+
+            // Create edges between connected nodes
+            edges = [
+                { from: '01', to: '05', strength: 0.8 },
+                { from: '01', to: '06', strength: 0.6 },
+                { from: '02', to: '05', strength: 0.9 },
+                { from: '02', to: '04', strength: 0.7 },
+                { from: '03', to: '05', strength: 0.8 },
+                { from: '03', to: '06', strength: 0.5 },
+                { from: '04', to: '05', strength: 0.7 },
+                { from: '04', to: '06', strength: 0.6 },
+                { from: '05', to: '01', strength: 0.8 },
+                { from: '05', to: '02', strength: 0.9 },
+                { from: '05', to: '03', strength: 0.8 },
+                { from: '05', to: '04', strength: 0.7 },
+                { from: '05', to: '06', strength: 0.5 }
+            ];
+        }
+
+        initNodes();
+
+        // Draw starfield background
+        function drawStarfield() {
+            const starCount = 80;
+            ctx.fillStyle = '#0a0d15';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < starCount; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const size = Math.random() * 1.5 + 0.5;
+                const alpha = Math.random() * 0.5 + 0.1;
+                ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                ctx.beginPath();
+                ctx.ellipse(x, y, size, size * 0.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Draw curved edge between nodes
+        function drawEdge(edge) {
+            const from = nodes.find(n => n.id === edge.from);
+            const to = nodes.find(n => n.id === edge.to);
+
+            if (!from || !to) return;
+
+            const startX = from.x + canvas.width / 2;
+            const startY = from.y + canvas.height / 2;
+            const endX = to.x + canvas.width / 2;
+            const endY = to.y + canvas.height / 2;
+
+            // Calculate control points for curve
+            const midX = (startX + endX) / 2;
+            const midY = (startY + endY) / 2;
+            const controlX = midX + (Math.random() - 0.5) * 150;
+            const controlY = midY + (Math.random() - 0.5) * 150;
+
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.quadraticCurveTo(controlX, controlY, endX, endY);
+
+            const strength = edge.strength;
+            ctx.strokeStyle = `rgba(100, 232, 249, ${0.3 * strength})`;
+            ctx.lineWidth = 2 * strength;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+        }
+
+        // Draw nodes with pulse effect
+        function drawNodes() {
+            nodes.forEach(node => {
+                const x = node.x + canvas.width / 2;
+                const y = node.y + canvas.height / 2;
+                const pulse = 0.7 + 0.3 * Math.sin(node.pulsePhase);
+
+                // Node background glow
+                ctx.beginPath();
+                const radius = 20 * pulse;
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(100, 232, 249, ${0.15 * pulse})`;
+                ctx.fill();
+
+                // Node core
+                ctx.beginPath();
+                ctx.arc(x, y, 12 * pulse, 0, Math.PI * 2);
+                ctx.fillStyle = `hsl(${node.hue}, 70%, 55%)`;
+                ctx.fill();
+
+                // Node border
+                ctx.beginPath();
+                ctx.arc(x, y, 12 * pulse, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                // Label
+                ctx.font = '11px JetBrains Mono';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.textAlign = 'center';
+                ctx.fillText(node.label, x, y + 5);
+
+                // Update pulse
+                node.pulsePhase += 0.02;
+            });
+        }
+
+        // Animate nodes floating motion
+        function animateNodes() {
+            nodes.forEach((node, i) => {
+                // Subtle floating motion
+                node.targetX += (Math.random() - 0.5) * 0.5;
+                node.targetY += (Math.random() - 0.5) * 0.5;
+
+                // Smooth interpolation
+                node.x += (node.targetX - node.x) * 0.05;
+                node.y += (node.targetY - node.y) * 0.05;
+
+                // Keep within bounds
+                node.x = Math.max(-200, Math.min(200, node.x));
+                node.y = Math.max(-200, Math.min(200, node.y));
+            });
+        }
+
+        // Main animation loop
+        function animate() {
+            if (isPaused) return;
+
+            drawStarfield();
+
+            // Draw edges
+            edges.forEach(drawEdge);
+
+            // Animate and draw nodes
+            animateNodes();
+            drawNodes();
+
+            animId = requestAnimationFrame(animate);
+        }
+
+        // Mouse interaction
+        document.addEventListener('mousemove', (e) => {
+            mousePos = {
+                x: e.clientX / window.innerWidth - 0.5,
+                y: e.clientY / window.innerHeight - 0.5
+            };
+        });
+
+        // Start animation when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            // Pause on interaction
+            let lastMove = 0;
+            canvas.addEventListener('click', () => {
+                isPaused = !isPaused;
+            });
+
+            // Initiate animation
+            animate();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+{
+  "main": {
+    "id": "623737a89ec3b7bd",
+    "type": "split",
+    "children": [
+      {
+        "id": "c0992f4788880430",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "57ae2bb58899c39d",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Vue graphique"
+            }
+          },
+          {
+            "id": "2c0751f6f59b152f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "02_Economie_et_Marches_Dynamiques/Soft_Power_Financier.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Soft_Power_Financier"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "66935ef1bea8d3e1",
+    "type": "split",
+    "children": [
+      {
+        "id": "97693a1662bdfa2d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ef81efcd0b411c3a",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorateur de fichiers"
+            }
+          },
+          {
+            "id": "cf996251d66b1f54",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Rechercher"
+            }
+          },
+          {
+            "id": "c38c1adfc0665876",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Signets"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "ca5723cc72483f6f",
+    "type": "split",
+    "children": [
+      {
+        "id": "a566d8f62dc64265",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8c902baf42cf4bd9",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "02_Economie_et_Marches/Arbitrage.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Rétroliens"
+            }
+          },
+          {
+            "id": "9818c0a43efa1b1a",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "02_Economie_et_Marches/Arbitrage.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Liens sortants"
+            }
+          },
+          {
+            "id": "2220798fd17a26d7",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Mots-clés"
+            }
+          },
+          {
+            "id": "27da9fd6a1562a87",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Toutes les propriétés"
+            }
+          },
+          {
+            "id": "95429ab7e87dff30",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "02_Economie_et_Marches/Arbitrage.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Plan"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Ouvrir le sélecteur rapide": false,
+      "graph:Ouvrir la vue graphique": false,
+      "canvas:Créer un nouveau canvas": false,
+      "daily-notes:Ouvrir la note quotidienne": false,
+      "templates:Insérer le modèle": false,
+      "command-palette:Ouvrir la palette de commandes": false,
+      "bases:Créer une nouvelle base": false,
+      "3d-graph:3D Graph": false
+    }
+  },
+  "active": "57ae2bb58899c39d",
+  "lastOpenFiles": [
+    "{",
+    "00_Systeme/chronos_engine.py.tmp.17624.ef3f00d746be",
+    "00_Systeme/mindcorpus_site.html",
+    "00_Systeme/mindcorpus_site.html.tmp.17624.ac83e41ff24c",
+    "00_CHRONOS_ALPHA_MASTER.md.tmp.17624.b3b4d17104ee",
+    "00_Systeme/chronos_cockpit.html.tmp.17624.4d8e6bcd445f",
+    "00_Systeme/BRAIN_STATE.md",
+    "00_CHRONOS_ALPHA_MASTER.md.tmp.17624.b202040a4f9e",
+    "00_Systeme/chronos_cockpit.html",
+    "00_CHRONOS_ALPHA_MASTER.md.tmp.17624.d3af68bd7d9d",
+    "00_CHRONOS_ALPHA_MASTER.md.tmp.17624.fbda090f0bb0",
+    "00_CHRONOS_ALPHA_MASTER.md.tmp.17624.bef78f1ae333",
+    "00_Systeme/AUDIT_LOG.md",
+    "00_CHRONOS_ALPHA_MASTER.md",
+    "06_Philosophie_et_Histoire/Chronos_Philosophie.md",
+    "05_Modeles_Mentaux_et_Strategie/Chronos_MentalModels.md",
+    "04_Tech_Science_et_Futur/Chronos_Crypto.md",
+    "03_Psychologie_et_Nature_Humaine/Chronos_Comportement.md",
+    "02_Economie_et_Marches/Chronos_Analyse.md",
+    "01_Geopolitique_et_Pouvoir/Chronos_Analogies.md",
+    "02_Economie_et_Marches/CBDC_Liquidite_Institut_Fiche.md",
+    "02_Economie_et_Marches/Liquidity_Bancaire_Institut_Fiche.md",
+    "02_Economie_et_Marches/liquidity-institutionnelle.md",
+    "01_Geopolitique_et_Pouvoir/liquidity-bancaire-institut.md",
+    "00_Systeme_Cognitif/File_Exploration.md",
+    "02_Economie_et_Marches_Dynamiques/Soft_Power_Financier.md",
+    "02_Economie_et_Marches/Grille_Analyse_Pre-Session_XAUUSD_S&P500.md",
+    "05_Modeles_Mentaux_et_Strategie.md",
+    "CLAUDE.md",
+    "02_Economie_et_Marches/Playbook_Liquidite_et_CarryTrade_XAUUSD.md",
+    "00_Systeme_Cognitif/Exploration_Liquidity_Bancaire_Institut.md",
+    "02_Economie_et_Marches/Flight_Quality.md",
+    "02_Economie_et_Marches/Carry_Trade_Risks.md",
+    "02_Economie_et_Marches/Short_Squeeze_Dynamics.md",
+    "02_Economie_et_Marches/Credit_Creation_Prive.md",
+    "03_Psychologie_et_Nature_Humaine/Psych_Foule_Behaviour.md"
+  ]
+}

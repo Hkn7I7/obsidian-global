@@ -1,0 +1,15 @@
+﻿{
+    "env":  {
+                "ANTHROPIC_BASE_URL":  "http://127.0.0.1:31415",
+                "ANTHROPIC_AUTH_TOKEN":  "freellmapi-37737e0c87685e89c3fed2513cf2fe946b05ec16e2d26b44",
+                "ANTHROPIC_MODEL":  "claude-sonnet-4-6",
+                "ANTHROPIC_DEFAULT_OPUS_MODEL":  "claude-opus-4-6",
+                "ANTHROPIC_DEFAULT_SONNET_MODEL":  "claude-sonnet-4-6",
+                "ANTHROPIC_DEFAULT_HAIKU_MODEL":  "claude-haiku-4-5-20251001",
+                "CLAUDE_CODE_AUTO_COMPACT_WINDOW":  "104857",
+                "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY":  "1",
+                "CLAUDE_CODE_AUTO_MODE_SERVER":  "0"
+            },
+    "theme":  "auto",
+    "skipDangerousModePermissionPrompt":  true
+}
