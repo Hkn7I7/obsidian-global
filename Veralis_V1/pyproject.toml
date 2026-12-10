@@ -1,0 +1,27 @@
+[tool.pytest.ini_options]
+# Test configuration
+python_files = ["tests/**/*.py", "unit/**/*.py", "integration/**/*.py", "e2e/**/*.py"]
+python_functions = ["test_*"]
+
+# Markers
+markers = [
+    "unit: Unit tests (isolated, fast)",
+    "integration: Integration tests (API, database)",
+    "e2e: End-to-end tests (full user flows)",
+    "slow: Slow tests",
+]
+
+# Add markers to avoid warnings
+testpaths = ["tests"]
+
+# Coverage configuration
+addopts = "--cov=src --cov-report=term-missing --cov-fail-under=80"
+
+# Test independence
+norecursemethods = [
+    "monkeypatch",
+    "mocker",
+]
+
+# Random seed for determinism
+asyncio_mode = "auto"

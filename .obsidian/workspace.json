@@ -4,11 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "c0992f4788880430",
+        "id": "77d6228ec76e3833",
         "type": "tabs",
         "children": [
           {
-            "id": "57ae2bb58899c39d",
+            "id": "e9a61dd4f54a15f8",
+            "type": "leaf",
+            "state": {
+              "type": "3d_graph_view",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "3D-Graph"
+            }
+          },
+          {
+            "id": "9c3ce288d2d2feaa",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -18,20 +28,17 @@
             }
           },
           {
-            "id": "2c0751f6f59b152f",
+            "id": "81685b3b9b1f06a4",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "02_Economie_et_Marches_Dynamiques/Soft_Power_Financier.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Soft_Power_Financier"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Vue graphique"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -199,43 +206,48 @@
       "3d-graph:3D Graph": false
     }
   },
-  "active": "57ae2bb58899c39d",
+  "active": "81685b3b9b1f06a4",
   "lastOpenFiles": [
-    "{",
-    "00_Systeme/chronos_engine.py.tmp.17624.ef3f00d746be",
-    "00_Systeme/mindcorpus_site.html",
-    "00_Systeme/mindcorpus_site.html.tmp.17624.ac83e41ff24c",
-    "00_CHRONOS_ALPHA_MASTER.md.tmp.17624.b3b4d17104ee",
-    "00_Systeme/chronos_cockpit.html.tmp.17624.4d8e6bcd445f",
-    "00_Systeme/BRAIN_STATE.md",
-    "00_CHRONOS_ALPHA_MASTER.md.tmp.17624.b202040a4f9e",
-    "00_Systeme/chronos_cockpit.html",
-    "00_CHRONOS_ALPHA_MASTER.md.tmp.17624.d3af68bd7d9d",
-    "00_CHRONOS_ALPHA_MASTER.md.tmp.17624.fbda090f0bb0",
-    "00_CHRONOS_ALPHA_MASTER.md.tmp.17624.bef78f1ae333",
-    "00_Systeme/AUDIT_LOG.md",
-    "00_CHRONOS_ALPHA_MASTER.md",
-    "06_Philosophie_et_Histoire/Chronos_Philosophie.md",
-    "05_Modeles_Mentaux_et_Strategie/Chronos_MentalModels.md",
-    "04_Tech_Science_et_Futur/Chronos_Crypto.md",
-    "03_Psychologie_et_Nature_Humaine/Chronos_Comportement.md",
-    "02_Economie_et_Marches/Chronos_Analyse.md",
-    "01_Geopolitique_et_Pouvoir/Chronos_Analogies.md",
-    "02_Economie_et_Marches/CBDC_Liquidite_Institut_Fiche.md",
-    "02_Economie_et_Marches/Liquidity_Bancaire_Institut_Fiche.md",
-    "02_Economie_et_Marches/liquidity-institutionnelle.md",
-    "01_Geopolitique_et_Pouvoir/liquidity-bancaire-institut.md",
-    "00_Systeme_Cognitif/File_Exploration.md",
-    "02_Economie_et_Marches_Dynamiques/Soft_Power_Financier.md",
-    "02_Economie_et_Marches/Grille_Analyse_Pre-Session_XAUUSD_S&P500.md",
-    "05_Modeles_Mentaux_et_Strategie.md",
+    "VeralisV1/frontend/node_modules/globalthis/test/tests.js",
+    "VeralisV1/frontend/node_modules/globalthis/test/shimmed.js",
+    "VeralisV1/frontend/node_modules/globalthis/test/native.js",
+    "VeralisV1/frontend/node_modules/globalthis/test/implementation.js",
+    "VeralisV1/frontend/node_modules/globalthis/test/index.js",
+    "VeralisV1/frontend/node_modules/globalthis/test",
+    "VeralisV1/frontend/node_modules/eslint-module-utils/readPkgUp.js",
+    "VeralisV1/frontend/node_modules/define-properties/index.js",
+    "VeralisV1/frontend/node_modules/isexe/mode.js",
+    "VeralisV1/frontend/node_modules/next/dist/compiled/https-proxy-agent/package.json",
+    "VeralisV1/frontend/node_modules/next/dist/compiled/https-proxy-agent/index.js",
+    "VeralisV1/frontend/node_modules/@typescript-eslint/type-utils/README.md",
+    "VeralisV1/frontend/node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y/LICENSE.md",
+    "VeralisV1/frontend/node_modules/shebang-command/readme.md",
+    "VeralisV1/frontend/node_modules/reflect.getprototypeof/CHANGELOG.md",
+    "VeralisV1/frontend/node_modules/globals/readme.md",
     "CLAUDE.md",
-    "02_Economie_et_Marches/Playbook_Liquidite_et_CarryTrade_XAUUSD.md",
-    "00_Systeme_Cognitif/Exploration_Liquidity_Bancaire_Institut.md",
-    "02_Economie_et_Marches/Flight_Quality.md",
-    "02_Economie_et_Marches/Carry_Trade_Risks.md",
-    "02_Economie_et_Marches/Short_Squeeze_Dynamics.md",
-    "02_Economie_et_Marches/Credit_Creation_Prive.md",
-    "03_Psychologie_et_Nature_Humaine/Psych_Foule_Behaviour.md"
+    "VeralisV1/frontend/node_modules/typed-array-byte-offset/CHANGELOG.md",
+    "VeralisV1/frontend/node_modules/next/dist/docs/app/api-reference/file-conventions/route.md",
+    "VeralisV1/frontend/node_modules/next/dist/docs/app/guides/upgrading/version-16.md",
+    "VeralisV1/frontend/node_modules/typed-array-byte-length/CHANGELOG.md",
+    "00_Systeme_Cognitif/Memoire_Active.md",
+    "VeralisV1/frontend/node_modules/@alloc/quick-lru/readme.md",
+    "VeralisV1/frontend/node_modules/safe-array-concat/CHANGELOG.md",
+    "VeralisV1/frontend/node_modules/es-define-property/README.md",
+    "VeralisV1/frontend/node_modules/@babel/helper-string-parser/README.md",
+    "VeralisV1/frontend/node_modules/es-iterator-helpers/README.md",
+    "VeralisV1/frontend/node_modules/is-set/CHANGELOG.md",
+    "VeralisV1/frontend/node_modules/is-negative-zero/README.md",
+    "VeralisV1/frontend/node_modules/@humanfs/types/CHANGELOG.md",
+    "VeralisV1/frontend/node_modules/object-keys/CHANGELOG.md",
+    "VeralisV1/frontend/node_modules/flatted/README.md",
+    "VeralisV1/frontend/node_modules/tsconfig-paths/node_modules/json5/LICENSE.md",
+    "VeralisV1/frontend/node_modules/hasown/README.md",
+    "VeralisV1/frontend/node_modules/fastq/SECURITY.md",
+    "VeralisV1/frontend/node_modules/@eslint/plugin-kit/README.md",
+    "VeralisV1/frontend/public/window.svg",
+    "VeralisV1/frontend/public/vercel.svg",
+    "VeralisV1/frontend/public/next.svg",
+    "VeralisV1/frontend/public/globe.svg",
+    "VeralisV1/frontend/public/file.svg"
   ]
 }

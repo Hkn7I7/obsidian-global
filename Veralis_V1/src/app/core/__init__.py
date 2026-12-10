@@ -1,0 +1,1 @@
+"""Veralis V1 core configuration package."""

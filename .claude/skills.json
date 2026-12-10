@@ -1,0 +1,434 @@
+{
+  "skills": {
+    "development": {
+      "description": "Core development skills for building applications",
+      "subskills": {
+        "python_basic": {
+          "description": "Python fundamentals and syntax",
+          "category": "programming",
+          "tags": ["python", "basics", "syntax"],
+          "pole": "05_Modeles_Mentaux_et_Strategie",
+          "complexity": "beginner"
+        },
+        "fastapi_rest": {
+          "description": "FastAPI REST API development",
+          "category": "backend",
+          "tags": ["fastapi", "api", "rest", "python"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "intermediate"
+        },
+        "react_components": {
+          "description": "React component design and composition",
+          "category": "frontend",
+          "tags": ["react", "components", "js"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "nextjs_app": {
+          "description": "Next.js application structure and routing",
+          "category": "frontend",
+          "tags": ["next.js", "routing", "ssr", "ssg"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "docker_basic": {
+          "description": "Docker fundamentals: images, containers, basic operations",
+          "category": "devops",
+          "tags": ["docker", "containers", "images"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "beginner"
+        },
+        "docker_advanced": {
+          "description": "Docker advanced: compose, volumes, networks, production deployment",
+          "category": "devops",
+          "tags": ["docker", "compose", "volumes", "networks"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "advanced"
+        },
+        "git_basic": {
+          "description": "Git basics: init, add, commit, status",
+          "category": "version control",
+          "tags": ["git", "version control", "basics"],
+          "pole": "05_Modeles_Mentaux_et_Strategie",
+          "complexity": "beginner"
+        },
+        "git_workflow": {
+          "description": "Git workflow: feature branches, pull requests, merge conflicts",
+          "category": "version control",
+          "tags": ["git", "workflow", "feature branch", "pr"],
+          "pole": "05_Modeles_Mentaux_et_Strategie",
+          "complexity": "intermediate"
+        },
+        "testing_basic": {
+          "description": "Basic testing principles and pytest setup",
+          "category": "tests",
+          "tags": ["testing", "pytest", "basics"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "beginner"
+        },
+        "debugging_basic": {
+          "description": "Debugging techniques and tools for finding and fixing bugs",
+          "category": "tests",
+          "tags": ["debugging", "troubleshooting", "tools"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "beginner"
+        }
+      }
+    },
+    "frontend": {
+      "description": "Frontend development skills for web applications",
+      "subskills": {
+        "react_hooks": {
+          "description": "React hooks: useState, useEffect, useContext, custom hooks",
+          "category": "frontend",
+          "tags": ["react", "hooks", "useState", "useEffect"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "react_state": {
+          "description": "React state management: useState, useReducer, context API",
+          "category": "frontend",
+          "tags": ["react", "state", "usestate", "usereducer"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "next_ssg": {
+          "description": "Next.js Static Site Generation and Server Side Generation",
+          "category": "frontend",
+          "tags": ["next.js", "ssg", "ssr", "optimization"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "next_routing": {
+          "description": "Next.js routing: file-based routing, dynamic routes, nested routes",
+          "category": "frontend",
+          "tags": ["next.js", "routing", "dynamic-routes"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "tailwind_css": {
+          "description": "Tailwind CSS utility-first styling approach",
+          "category": "frontend",
+          "tags": ["tailwindcss", "utility-first", "responsive"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "shadcn_ui": {
+          "description": "shadcn/ui component library usage and customization",
+          "category": "frontend",
+          "tags": ["shadcn", "ui", "components", "accessible"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "responsive_design": {
+          "description": "Responsive design principles and mobile-first approach",
+          "category": "frontend",
+          "tags": ["responsive", "mobile-first", "css", "media-queries"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "beginner"
+        },
+        "accessibility": {
+          "description": "Web accessibility: WCAG, screen readers, keyboard navigation",
+          "category": "frontend",
+          "tags": ["accessibility", "wcag", "screen readers", "a11y"],
+          "pole": "03_Psychologie_et_Nature_Humaine",
+          "complexity": "intermediate"
+        }
+      }
+    },
+    "backend": {
+      "description": "Backend development skills for server-side applications",
+      "subskills": {
+        "api_design": {
+          "description": "REST API design principles, endpoints, request/response formats",
+          "category": "backend",
+          "tags": ["api design", "rest", "endpoints", "json"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "intermediate"
+        },
+        "auth_implementation": {
+          "description": "Authentication implementation: JWT, sessions, OAuth2",
+          "category": "backend",
+          "tags": ["auth", "jwt", "sessions", "oauth"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "intermediate"
+        },
+        "database_design": {
+          "description": "Database design: schemas, relationships, migrations",
+          "category": "backend",
+          "tags": ["database", "schema", "migrations", "sql"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "intermediate"
+        },
+        "async_programming": {
+          "description": "Async programming: async/await, promises, event loop",
+          "category": "backend",
+          "tags": ["async", "await", "promises", "event-loop"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "api_testing": {
+          "description": "API testing: postman, pytest, test coverage",
+          "category": "tests",
+          "tags": ["api testing", "postman", "pytest", "coverage"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "error_handling": {
+          "description": "Error handling: exceptions, logging, graceful degradation",
+          "category": "backend",
+          "tags": ["error handling", "exceptions", "logging"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "beginner"
+        },
+        "logging_monitoring": {
+          "description": "Logging and monitoring: structured logging, health checks",
+          "category": "devops",
+          "tags": ["logging", "monitoring", "structured logging"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        }
+      }
+    },
+    "devops": {
+      "description": "DevOps skills for deployment, scaling, and operations",
+      "subskills": {
+        "ci_cd_basic": {
+          "description": "CI/CD basics: GitHub Actions, automated testing, deployment",
+          "category": "devops",
+          "tags": ["ci cd", "github actions", "automation", "deployment"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "docker_deployment": {
+          "description": "Docker deployment: multi-stage builds, production images",
+          "category": "devops",
+          "tags": ["docker", "deployment", "multi-stage", "production"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "environment_mgmt": {
+          "description": "Environment management: .env, secrets, configuration",
+          "category": "devops",
+          "tags": ["environment", ".env", "secrets", "config"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "beginner"
+        },
+        "container_optimization": {
+          "description": "Container optimization: size reduction, layer caching, best practices",
+          "category": "devops",
+          "tags": ["optimization", "docker", "layer caching"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "advanced"
+        },
+        "monitoring_basic": {
+          "description": "Basic monitoring: health checks, logs, basic observability",
+          "category": "devops",
+          "tags": ["monitoring", "health checks", "logs", "observability"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "beginner"
+        }
+      }
+    },
+    "data": {
+      "description": "Data analysis and visualization skills",
+      "subskills": {
+        "data_analysis_pandas": {
+          "description": "Pandas data manipulation and analysis",
+          "category": "data",
+          "tags": ["pandas", "data analysis", "manipulation"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "intermediate"
+        },
+        "data_visualization": {
+          "description": "Data visualization: charts, graphs, dashboards",
+          "category": "data",
+          "tags": ["visualization", "charts", "matplotlib", "plotly"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "intermediate"
+        },
+        "stats_basic": {
+          "description": "Basic statistics: mean, median, mode, standard deviation",
+          "category": "data",
+          "tags": ["statistics", "mean", "median", "standard deviation"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "beginner"
+        },
+        "time_series": {
+          "description": "Time series analysis: trends, seasonality, forecasting",
+          "category": "data",
+          "tags": ["time series", "trends", "seasonality", "forecasting"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "advanced"
+        },
+        "ml_basics": {
+          "description": "Machine learning basics: supervised, unsupervised, regression",
+          "category": "data",
+          "tags": ["machine learning", "supervised", "unsupervised", "regression"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        }
+      }
+    },
+    "trading": {
+      "description": "Trading and financial analysis skills",
+      "subskills": {
+        "xau_usd_analysis": {
+          "description": "XAU/USD (gold) technical analysis",
+          "category": "trading",
+          "tags": ["xau usd", "gold", "technical analysis", "trading"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "intermediate"
+        },
+        "sp500_analysis": {
+          "description": "S&P 500 index analysis",
+          "category": "trading",
+          "tags": ["sp500", "index", "technical analysis", "trading"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "intermediate"
+        },
+        "liquidity_trading": {
+          "description": "Liquidity trading concepts: order flow, smart money concepts",
+          "category": "trading",
+          "tags": ["liquidity", "trading", "order flow", "ict concepts"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "advanced"
+        },
+        "carry_trade": {
+          "description": "Carry trade strategies: interest rate differentials, currency pairs",
+          "category": "trading",
+          "tags": ["carry trade", "interest rates", "currency pairs"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "advanced"
+        },
+        "risk_management": {
+          "description": "Risk management: position sizing, stop loss, risk/reward ratio",
+          "category": "trading",
+          "tags": ["risk management", "position sizing", "stop loss"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "intermediate"
+        }
+      }
+    },
+    "automation": {
+      "description": "Automation and scripting skills",
+      "subskills": {
+        "playwright_basic": {
+          "description": "Playwright browser automation basics",
+          "category": "automation",
+          "tags": ["playwright", "browser automation", "end-to-end testing"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "script_automation": {
+          "description": "Python script automation: scheduled tasks, batch processing",
+          "category": "automation",
+          "tags": ["python", "automation", "scheduled", "batch"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "beginner"
+        },
+        "web_scraping": {
+          "description": "Web scraping: data extraction, handling anti-bot measures",
+          "category": "automation",
+          "tags": ["web scraping", "data extraction", "beautifulsoup"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "intermediate"
+        },
+        "batch_processing": {
+          "description": "Batch processing: multiple files, bulk operations, automation",
+          "category": "automation",
+          "tags": ["batch", "processing", "automation", "efficiency"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "intermediate"
+        },
+        "system_integration": {
+          "description": "System integration: connecting different services, APIs, workflows",
+          "category": "automation",
+          "tags": ["integration", "apis", "workflows", "automation"],
+          "pole": "02_Economie_et_Marches",
+          "complexity": "advanced"
+        }
+      }
+    },
+    "mental_models": {
+      "description": "Mental models and strategy skills",
+      "subskills": {
+        "first_principles": {
+          "description": "First principles thinking: breaking down problems to fundamentals",
+          "category": "mental models",
+          "tags": ["first principles", "critical thinking", "problem solving"],
+          "pole": "05_Modeles_Mentaux_et_Strategie",
+          "complexity": "beginner"
+        },
+        "second_order": {
+          "description": "Second-order thinking: considering second-order effects and consequences",
+          "category": "mental models",
+          "tags": ["second order thinking", "consequences", "long term"],
+          "pole": "05_Modeles_Mentaux_et_Strategie",
+          "complexity": "intermediate"
+        },
+        "pareto_8020": {
+          "description": "Pareto principle: 80/20 rule, identifying vital few",
+          "category": "mental models",
+          "tags": ["pareto", "80/20 rule", "priority", "efficiency"],
+          "pole": "05_Modeles_Mentaux_et_Strategie",
+          "complexity": "beginner"
+        },
+        "antifragility": {
+          "description": "Antifragility: benefiting from volatility and stress",
+          "category": "mental models",
+          "tags": ["antifragility", "nassim taleb", "volatility"],
+          "pole": "05_Modeles_Mentaux_et_Strategie",
+          "complexity": "intermediate"
+        },
+        "inversion": {
+          "description": "Inversion mental model: thinking backwards, focusing on what to avoid",
+          "category": "mental models",
+          "tags": ["inversion", "thinking backwards", "avoiding mistakes"],
+          "pole": "05_Modeles_Mentaux_et_Strategie",
+          "complexity": "beginner"
+        }
+      }
+    },
+    "uiux": {
+      "description": "UI/UX design skills for user interfaces and experiences",
+      "subskills": {
+        "design_system": {
+          "description": "Design system creation: components, tokens, documentation",
+          "category": "uiux",
+          "tags": ["design system", "components", "tokens", "documentation"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "advanced"
+        },
+        "typography": {
+          "description": "Typography principles: font pairing, hierarchy, readability",
+          "category": "uiux",
+          "tags": ["typography", "font pairing", "hierarchy"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "color_theory": {
+          "description": "Color theory: color harmony, contrast, accessibility",
+          "category": "uiux",
+          "tags": ["color theory", "color harmony", "contrast"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "component_library": {
+          "description": "Component library design: reusable components, consistency",
+          "category": "uiux",
+          "tags": ["component library", "ui kit", "reusability"],
+          "pole": "04_Tech_Science_et_Futur",
+          "complexity": "intermediate"
+        },
+        "user_research": {
+          "description": "User research methods: interviews, surveys, usability testing",
+          "category": "uiux",
+          "tags": ["user research", "usability testing", "interviews", "surveys"],
+          "pole": "03_Psychologie_et_Nature_Humaine",
+          "complexity": "intermediate"
+        }
+      }
+    }
+  }
+}

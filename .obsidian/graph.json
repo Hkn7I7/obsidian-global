@@ -90,6 +90,34 @@
         "a": 1,
         "rgb": 11657298
       }
+    },
+    {
+      "query": "path:VeralisV1/docs  ",
+      "color": {
+        "a": 1,
+        "rgb": 1078544
+      }
+    },
+    {
+      "query": "path:VeralisV1  ",
+      "color": {
+        "a": 1,
+        "rgb": 16300301
+      }
+    },
+    {
+      "query": "path:Veralis_V1  ",
+      "color": {
+        "a": 1,
+        "rgb": 5419488
+      }
+    },
+    {
+      "query": "path:memory  ",
+      "color": {
+        "a": 1,
+        "rgb": 5395168
+      }
     }
   ],
   "collapse-display": false,
@@ -102,6 +130,6 @@
   "repelStrength": 13.0782573206816,
   "linkStrength": 1,
   "linkDistance": 301,
-  "scale": 0.25883865621816093,
+  "scale": 0.04231590268975911,
   "close": false
 }

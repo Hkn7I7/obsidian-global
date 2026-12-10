@@ -1,0 +1,2 @@
+📦 Migrated data to working directory: config.json, secrets.json, data/
+📄 Loaded 1 page(s): 🤖 Claude Usage

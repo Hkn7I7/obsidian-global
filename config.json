@@ -1,0 +1,165 @@
+{
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "fontScale": 1.25,
+  "widgets": [
+    {
+      "id": "weather-Amiens",
+      "type": "weather",
+      "x": 600,
+      "y": 120,
+      "width": 200,
+      "height": 120,
+      "properties": {
+        "title": "Météo en direct à Amiens",
+        "location": "Amiens",
+        "units": "C",
+        "refreshInterval": 600
+      }
+    },
+    {
+      "id": "clock-primary",
+      "type": "clock",
+      "x": 20,
+      "y": 120,
+      "width": 160,
+      "height": 120,
+      "properties": {
+        "title": "Horloge & Date",
+        "refreshInterval": 1000
+      }
+    },
+    {
+      "id": "countdown-portugal",
+      "type": "countdown",
+      "x": 240,
+      "y": 340,
+      "width": 180,
+      "height": 100,
+      "properties": {
+        "title": "Compte à rebours Stage Portugal",
+        "targetDate": "2027-01-04",
+        "refreshInterval": 60000
+      }
+    },
+    {
+      "id": "todo-list",
+      "type": "todo-list",
+      "x": 1080,
+      "y": 260,
+      "width": 200,
+      "height": 180,
+      "properties": {
+        "title": "Todo List quotidienne",
+        "refreshInterval": 60000
+      }
+    },
+    {
+      "id": "scratchpad",
+      "type": "notes",
+      "x": 20,
+      "y": 460,
+      "width": 180,
+      "height": 140,
+      "properties": {
+        "title": "Notes rapides",
+        "refreshInterval": 300000
+      }
+    },
+    {
+      "id": "system-monitor",
+      "type": "system-monitor",
+      "x": 20,
+      "y": 600,
+      "width": 160,
+      "height": 120,
+      "properties": {
+        "title": "Système (CPU / RAM / Disque C:)",
+        "refreshInterval": 2000
+      }
+    },
+    {
+      "id": "disk-c",
+      "type": "disk-usage",
+      "x": 20,
+      "y": 760,
+      "width": 160,
+      "height": 100,
+      "properties": {
+        "title": "Disque C:",
+        "refreshInterval": 2000
+      }
+    },
+    {
+      "id": "server-status-lobsterboard",
+      "type": "server-status-lobsterboard",
+      "x": 240,
+      "y": 600,
+      "width": 180,
+      "height": 100,
+      "properties": {
+        "title": "Statut serveurs (:8080, :4700, Gemini MCP)",
+        "refreshInterval": 5000
+      }
+    },
+    {
+      "id": "rss-financial",
+      "type": "rss-ticker",
+      "x": 600,
+      "y": 340,
+      "width": 200,
+      "height": 120,
+      "properties": {
+        "title": "Suivi Marchés",
+        "feedUrl": "https://finance.example.com/rss",
+        "refreshInterval": 30000
+      }
+    },
+    {
+      "id": "pomodoro-timer",
+      "type": "pomodoro",
+      "x": 1080,
+      "y": 500,
+      "width": 180,
+      "height": 180,
+      "properties": {
+        "title": "Timer Focus Pomodoro",
+        "workMinutes": 25,
+        "breakMinutes": 5,
+        "refreshInterval": 60000
+      }
+    },
+    {
+      "id": "cac40-status",
+      "type": "stock-ticker",
+      "x": 600,
+      "y": 500,
+      "width": 180,
+      "height": 120,
+      "properties": {
+        "title": "CAC 40 Status",
+        "symbol": "^FCHI",
+        "refreshInterval": 30000
+      }
+    },
+    {
+      "id": "obsidian-shortcuts",
+      "type": "quick-links",
+      "x": 1080,
+      "y": 700,
+      "width": 180,
+      "height": 120,
+      "properties": {
+        "title": "Raccourcis Obsidian",
+        "links": [
+          { "name": "Geopolitique", "url": "/01_Geopolitique_et_Pouvoir" },
+          { "name": "Economie", "url": "/02_Economie_et_Marches" },
+          { "name": "Psychologie", "url": "/03_Psychologie_et_Nature_Humaine" }
+        ],
+        "refreshInterval": 60000
+      }
+    }
+  ]
+}

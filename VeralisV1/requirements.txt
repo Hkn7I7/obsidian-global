@@ -1,0 +1,10 @@
+# Veralis V1 - Python Dependencies
+fastapi
+uvicorn
+pydantic
+ruff
+pytest
+sqlalchemy
+python-jose[cryptography]
+passlib[bcrypt]
+yfinance

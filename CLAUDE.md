@@ -58,7 +58,7 @@ Je peux désormais répondre librement dans le chat et rédiger des synthèses, 
 - Dopamine_et_Attention
 - Statut_Social
 - Mimetic_Desire
-- Fenêtre_d_Overton
+- Fenetre_d_Overton
 - Negociation_et_Levier
 - Stoicisme_Pratique
 
@@ -96,7 +96,7 @@ Je peux désormais répondre librement dans le chat et rédiger des synthèses, 
 - Sagesse_Antifragile
 - Dialetique
 - Determinisme
-- Libre_Arbitre
+- Libre_Arbitrage
 
 ---
 
