@@ -1,380 +1,107 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import { v4 as uuidv4 } from "uuid";
+﻿"use client";
+import React, { useState, useEffect } from "react";
+import CommandPalette from "./CommandPalette";
 
-// Component styles will be applied via Tailwind CSS classes
-// This component provides the OS/terminal style workspace manager
-
-export interface WindowConfig {
+export interface WorkspaceWindow {
   id: string;
+  code: string;
   title: string;
-  component: React.ComponentType;
-  size?: "medium" | "large" | "full";
-  minimized: boolean;
-  x: number;
-  y: number;
+  content: React.ReactNode;
 }
 
-export interface WorkspaceManagerProps {
-  userToken?: string;
-}
+export default function WorkspaceManager({
+  windows, userEmail, onLogout, onSelectAsset, onOpenNote,
+}: {
+  windows: WorkspaceWindow[];
+  userEmail: string;
+  onLogout: () => void;
+  onSelectAsset: (ticker: string) => void;
+  onOpenNote: (title: string) => void;
+}) {
+  const [openIds, setOpenIds] = useState<string[]>(windows.map((w) => w.id));
+  const [minimizedIds, setMinimizedIds] = useState<string[]>([]);
+  const [maximizedId, setMaximizedId] = useState<string | null>(null);
+  const [layout, setLayout] = useState<"2col" | "3col" | "focus">("2col");
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
-const DEFAULT_WINDOWS: WindowConfig[] = [
-  {
-    id: uuidv4(),
-    title: "Graphique & Analyse Technique",
-    size: "large",
-    minimized: false,
-    x: 0,
-    y: 0,
-  },
-  {
-    id: uuidv4(),
-    title: "Portefeuille & Exécution",
-    size: "medium",
-    minimized: false,
-    x: 400,
-    y: 0,
-  },
-  {
-    id: uuidv4(),
-    title: "Métriques de Risque & VaR",
-    size: "medium",
-    minimized: false,
-    x: 800,
-    y: 0,
-  },
-  {
-    id: uuidv4(),
-    title: "Fiches & Graphe Obsidian",
-    size: "medium",
-    minimized: false,
-    x: 0,
-    y: 400,
-  },
-];
-
-export const WorkspaceManager: React.FC<WorkspaceManagerProps> = ({
-  userToken,
-}) => {
-  const [windows, setWindows] = useState<WindowConfig[]>(DEFAULT_WINDOWS);
-  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
-  const [focusedWindow, setFocusedWindow] = useState<string | null>(null);
-  const commandInputRef = useRef<HTMLInputElement>(null);
-
-  // Keydown handler for Ctrl+K command palette
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.ctrlKey && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setCommandPaletteOpen(true);
-      }
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPaletteOpen((v) => !v); }
+      else if (e.key === "Escape") { setPaletteOpen(false); setMaximizedId(null); }
     };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Window move handler
-  const handleWindowMove = useCallback(
-    (id: string, deltaX: number, deltaY: number) => {
-      setWindows((prev) =>
-        prev.map((window) =>
-          window.id === id ? { ...window, x: window.x + deltaX, y: window.y + deltaY } : window
-        )
-      );
-    },
-    []
-  );
+  const openWindow = (id: string) => {
+    setOpenIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    setMinimizedIds((prev) => prev.filter((x) => x !== id));
+  };
 
-  // Window resize handler
-  const handleWindowResize = useCallback(
-    (id: string, size: "medium" | "large" | "full") => {
-      setWindows((prev) =>
-        prev.map((window) =>
-          window.id === id ? { ...window, size, minimized: size === "medium" ? !window.minimized : window.minimized } : window
-        )
-      );
-    },
-    []
-  );
+  const toggleWindow = (id: string) => {
+    if (openIds.includes(id)) {
+      setOpenIds((prev) => prev.filter((x) => x !== id));
+      if (maximizedId === id) setMaximizedId(null);
+    } else openWindow(id);
+  };
 
-  // Minimize/maximize handler
-  const handleWindowToggle = useCallback(
-    (id: string) => {
-      setWindows((prev) =>
-        prev.map((window) =>
-          window.id === id ? { ...window, minimized: !window.minimized } : window
-        )
-      );
-    },
-    []
-  );
-
-  // Close window handler
-  const handleWindowClose = useCallback(
-    (id: string) => {
-      setWindows((prev) => prev.filter((window) => window.id !== id));
-    },
-    []
-  );
-
-  // Command palette handler
-  const handleCommandSelect = useCallback(
-    (command: string) => {
-      setCommandPaletteOpen(false);
-      // Handle various commands
-      const lowerCmd = command.toLowerCase();
-      if (lowerCmd.startsWith("window")) {
-        const parts = command.split(" ");
-        const targetId = parts[1];
-        if (targetId) {
-          const window = windows.find((w) => w.id === targetId);
-          if (window) {
-            if (lowerCmd.includes("minimize")) {
-              handleWindowToggle(targetId);
-            } else if (lowerCmd.includes("maximize")) {
-              handleWindowResize(targetId, "full");
-            } else if (lowerCmd.includes("close")) {
-              handleWindowClose(targetId);
-            }
-          }
-        }
-      } else if (lowerCmd.includes("new")) {
-        const title = lowerCmd.replace("new ", "").trim() || "Nouvelle fenêtre";
-        setWindows((prev) => [
-          ...prev,
-          {
-            id: uuidv4(),
-            title,
-            size: "medium",
-            minimized: false,
-            x: prev.length * 100,
-            y: 0,
-          },
-        ]);
-      }
-    },
-    [windows]
-  );
-
-  // Render window header (OS/terminal style)
-  const renderWindowHeader = useCallback(
-    (window: WindowConfig) => {
-      const isMinimized = window.minimized;
-      return (
-        <div
-          className="flex items-center justify-between px-3 py-2 rounded-t border-b bg-zinc-950/80 text-zinc-400 text-sm font-medium"
-          style={{ userSelect: "none" }}
-        >
-          <span className="flex items-center gap-2">
-            {/* Window control buttons */}
-            <button
-              onClick={() => handleWindowToggle(window.id)}
-              className="p-1 rounded hover:bg-zinc-800 cursor-pointer transition-colors"
-              title="Minimizer/Maximiser"
-            >
-              <svg
-                className="w-3 h-3"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-            <button
-              onClick={() => handleWindowResize(window.id, "full")}
-              className="p-1 rounded hover:bg-zinc-800 cursor-pointer transition-colors"
-              title="Maximiser"
-            >
-              <svg
-                className="w-3 h-3"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M11 7h12a2 2 0 012 2v5a2 2 0 01-2 2h-7l-3 3L7 20V9a2 2 0 00-2-2H5a2 2 0 00-2 2v5a2 2 0 01-2 2H3a2 2 0 01-2-2v-5a2 2 0 00-2-2H2a2 2 0 01-2-2v-5a2 2 0 01-2-2"
-                />
-              </svg>
-            </button>
-            <button
-              onClick={() => handleWindowClose(window.id)}
-              className="p-1 rounded hover:bg-zinc-600 cursor-pointer transition-colors"
-              title="Fermer"
-            >
-              <svg
-                className="w-3 h-3"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-          </span>
-          <span className="text-zinc-300 text-xs opacity-70">
-            {window.title}
-          </span>
-        </div>
-      );
-    },
-    []
-  );
-
-  // Render command palette
-  const renderCommandPalette = useCallback(() => {
-    if (!commandPaletteOpen) return null;
-
-    return (
-      <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-      >
-        <div
-          className="bg-zinc-950 rounded-xl w-full max-w-md p-6 border border-zinc-700"
-        >
-          <h3 className="text-zinc-100 text-lg font-bold mb-4">
-            Palette de commandes (Ctrl+K)
-          </h3>
-          <div className="space-y-3">
-            <div>
-              <label className="text-zinc-400 text-sm mb-1 flex justify-between">
-                Nouvelle fenêtre
-                <kbd className="text-zinc-500 text-sm">Ctrl+N</kbd>
-              </label>
-              <input
-                type="text"
-                className="w-full px-3 py-2 bg-zinc-800 rounded text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-500"
-                placeholder="Rechercher une fenêtre ou une action..."
-                defaultValue="nouvelle fenêtre"
-                ref={commandInputRef}
-                onInput={(e) => handleCommandSelect(e.target.value)}
-              />
-            </div>
-            <div>
-              <label className="text-zinc-400 text-sm mb-1 flex justify-between">
-                Minimiser fenêtre
-                <kbd className="text-zinc-500 text-sm">Ctrl+M</kbd>
-              </label>
-              <span className="text-zinc-500 text-xs">Sélectionnez une fenêtre dans la liste</span>
-            </div>
-            <div>
-              <label className="text-zinc-400 text-sm mb-1 flex justify-between">
-                Fermer fenêtre
-                <kbd className="text-zinc-500 text-sm">Ctrl+W</kbd>
-              </label>
-              <span className="text-zinc-500 text-xs">Sélectionnez une fenêtre</span>
-            </div>
-          </div>
-          <button
-            onClick={() => setCommandPaletteOpen(false)}
-            className="mt-4 w-full py-2 bg-zinc-700 text-zinc-100 rounded text-sm hover:bg-zinc-600 transition-colors"
-          >
-            Fermer
-          </button>
-        </div>
-      </div>
-    );
-  }, [commandPaletteOpen, windows, handleCommandSelect, commandInputRef]);
-
-  // Render a single window
-  const renderWindow = useCallback(
-    (window: WindowConfig) => {
-      if (window.minimized) {
-        // Render minimized version as title bar only
-        return renderWindowHeader(window);
-      }
-
-      return (
-        <div
-          key={window.id}
-          className="relative overflow-hidden rounded-md border bg-zinc-950 shadow-lg"
-          style={{
-            position: "absolute",
-            left: window.x,
-            top: window.y,
-            width: window.size === "full" ? "100%" : "calc(33.333% - 20px)",
-            height: window.size === "full" ? "calc(100vh - 160px)" : "calc(50vh - 160px)",
-          }}
-        >
-          {/* Window drag handle */}
-          <div
-            className="absolute top-0 left-0 right-0 h-px bg-zinc-700"
-            style={{ userSelect: "none" }}
-          />
-          {/* Window header */}
-          {renderWindowHeader(window)}
-          {/* Window content area */}
-          <div
-            className="p-4 space-y-4 flex flex-col"
-            style={{ flexGrow: 1, overflow: "auto" }}
-          >
-            {/* Window content would be rendered by the child component */}
-          </div>
-        </div>
-      );
-    },
-    [renderWindowHeader]
-  );
+  const gridClass = layout === "focus" ? "grid-cols-1" : layout === "3col" ? "grid-cols-1 lg:grid-cols-3" : "grid-cols-1 lg:grid-cols-2";
+  const visible = maximizedId ? windows.filter((w) => w.id === maximizedId) : windows.filter((w) => openIds.includes(w.id));
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      {/* Top toolbar */}
-      <header className="flex items-center justify-between px-6 py-3 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-sm">
-        <div className="flex items-center gap-3">
-          {/* App name/logo */}
-          <div className="flex items-center gap-2">
-            <svg
-              className="w-6 h-6 text-zinc-500"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2h-2m2-4H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2h-2"
-              />
-            </svg>
-            <span className="text-zinc-300 font-semibold text-xs tracking-wide uppercase">Veralis Terminal</span>
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col">
+      <header className="sticky top-0 z-30 bg-[#09090B]/95 backdrop-blur border-b border-zinc-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <div className="h-7 w-7 rounded-lg bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold text-xs">V</div>
+          <span className="font-semibold text-sm">VERALIS <span className="text-[11px] font-mono text-emerald-400">OS</span></span>
+          <div className="hidden xl:flex items-center gap-1.5 ml-2">
+            {windows.map((w) => (
+              <button key={w.id} type="button" onClick={() => toggleWindow(w.id)}
+                className={`px-2 py-1 rounded text-xs font-mono border cursor-pointer ${openIds.includes(w.id) ? "bg-[#1a1a22] text-zinc-100 border-emerald-400/30" : "bg-zinc-950 text-zinc-500 border-zinc-800"}`}>
+                [{w.code}] {w.title}
+              </button>
+            ))}
           </div>
-          {/* User info */}
-          {userToken && (
-            <span className="ml-6 text-zinc-500 text-sm">
-              Connecté
-            </span>
-          )}
         </div>
-
-        {/* Window control buttons on the right */}
-        <div className="hidden md:flex items-center gap-2">
-          {/* These are per-window controls, not global */}
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => setPaletteOpen(true)} className="px-2.5 py-1.5 rounded-lg bg-[#111114] border border-zinc-800 text-xs text-zinc-300 cursor-pointer">
+            Commandes <kbd className="text-[10px] font-mono bg-zinc-900 px-1 rounded ml-1">Ctrl+K</kbd>
+          </button>
+          <div className="hidden sm:flex bg-[#111114] border border-zinc-800 rounded-lg p-0.5 text-[11px] font-mono">
+            {(["2col", "3col", "focus"] as const).map((m) => (
+              <button key={m} type="button" onClick={() => { setMaximizedId(null); setLayout(m); }}
+                className={`px-2 py-1 rounded cursor-pointer ${layout === m && !maximizedId ? "bg-emerald-400 text-zinc-950 font-semibold" : "text-zinc-400"}`}>
+                {m.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <span className="hidden md:inline text-xs font-mono text-zinc-500">{userEmail}</span>
+          <button type="button" onClick={onLogout} className="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-red-500/20 text-xs cursor-pointer">Quitter</button>
         </div>
       </header>
-
-      {/* Command palette */}
-      {renderCommandPalette()}
-
-      {/* Windows grid */}
-      <div className="relative min-h-[calc(100vh-140px)] md:grid grid-cols-2 gap-4 md:grid-cols-3 pt-4">
-        {windows.map((window) => renderWindow(window))}
-      </div>
+      <main className={`flex-1 p-4 lg:p-6 grid ${gridClass} gap-5 items-start`}>
+        {visible.map((win) => {
+          const isMin = minimizedIds.includes(win.id) && !maximizedId;
+          const isMax = maximizedId === win.id;
+          return (
+            <section key={win.id} className={`bg-[#111114] border border-zinc-800 rounded-2xl overflow-hidden ${isMax ? "lg:col-span-full" : ""}`}>
+              <div className="px-4 py-2 bg-[#0c0d10] border-b border-zinc-800 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-mono text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded">{win.code}</span>
+                  <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-200">{win.title}</h2>
+                </div>
+                <div className="flex items-center gap-1">
+                  <button type="button" onClick={() => setMinimizedIds((p) => p.includes(win.id) ? p.filter((x) => x !== win.id) : [...p, win.id])} className="h-6 w-6 rounded hover:bg-zinc-800 text-xs font-mono cursor-pointer">_</button>
+                  <button type="button" onClick={() => setMaximizedId(isMax ? null : win.id)} className="h-6 w-6 rounded hover:bg-zinc-800 text-xs font-mono cursor-pointer">□</button>
+                  <button type="button" onClick={() => toggleWindow(win.id)} className="h-6 w-6 rounded hover:bg-red-500/20 text-xs font-mono cursor-pointer">×</button>
+                </div>
+              </div>
+              {!isMin && <div className="p-4">{win.content}</div>}
+            </section>
+          );
+        })}
+      </main>
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onOpenWindow={openWindow} onSelectAsset={onSelectAsset} onOpenNote={onOpenNote} onChangeLayout={(m) => { setMaximizedId(null); setLayout(m); }} />
     </div>
   );
-};
-
-export default WorkspaceManager;
+}

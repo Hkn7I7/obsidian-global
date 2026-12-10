@@ -1,347 +1,103 @@
-import React, { useState, useEffect, useRef } from "react";
+﻿"use client";
+import React, { useState, useEffect } from "react";
 
-// ObsidianVault component - Inspired by Obsidian.md UI
-// Features: #0d0f14 dark background, [!INFO] [!FORMULA] [!RISK] callouts,
-// wikilinks [[concept]], mini nodal SVG graph
-
-interface Note {
+export interface VaultNote {
   id: string;
   title: string;
-  content: string;
-  tags: string[];
-  createdAt: number;
-  updatedAt: number;
+  tag: string;
+  links: string[];
+  x: number;
+  y: number;
+  calloutType: "INFO" | "FORMULA" | "RISK";
+  calloutTitle: string;
+  calloutBody: string;
+  summary: string;
 }
 
-interface WikiLink {
-  target: string;
-  display?: string;
-}
-
-export interface ObsidianVaultProps {
-  userToken?: string;
-  initialNotes?: Note[];
-}
-
-const DEFAULT_NOTES: Note[] = [
-  {
-    id: "1",
-    title: "Marché Or (GC=F)",
-    content: "# Or (GC=F)\n\nPrix actuel: 2,345.50 $\n\n## Analyse technique\n\n### Niveaux clés\n- Résistance: 2,350 $\n- Support: 2,330 $\n\n### Indicateur RSI: 62.5 (achat imminent)\n\n![[Or_graphique]]\n\n> [!INFO]\nCette note suit l'évolution de l'or sur 30 jours avec données yfinance.\n\n> [!RISK]\nAttention à la volatilité accrue en fin de semaine.\n\n> [!FORMULA]\n\$Rendement = (Prix_final - Prix_initial) / Prix_initial\$",
-    tags: ["matières premières", "or", "commodities"],
-    createdAt: Date.now(),
-    updatedAt: Date.now(),
-  },
-  {
-    id: "2",
-    title: "S&P 500 (^GSPC)",
-    content: "# S&P 500 (^GSPC)\n\nValeur actuelle: 5,200.00 $\n\n## Analyse technique\n\n### Niveaux clés\n- Résistance: 5,220 $\n- Support: 5,180 $\n\n### Moving Average 20: 5,150 $\n\n![[SP500_graphique]]\n\n> [!INFO]\nIndex de référence du marché américain.\n\n> [!RISK]\nZone de surachat potentielle RSI > 70.\n\n> [!FORMULA]\n\$\sigma = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(x_i - \mu)^2}\$",
-    tags: ["indices", "S&P 500", "actions"],
-    createdAt: Date.now() - 86400000,
-    updatedAt: Date.now() - 3600000,
-  },
-  {
-    id: "3",
-    title: "CAC 40 (^FCHI)",
-    content: "# CAC 40 (^FCHI)\n\nValeur actuelle: 7,850.00 $\n\n## Analyse technique\n\n### Niveaux clés\n- Résistance: 7,880 $\n- Support: 7,820 $\n\n### Volatilité 30j: 18.5%\n\n![[CAC40_graphique]]\n\n> [!INFO]\nIndice phare de la place financière parisienne.\n\n> [!RISK]\nMédias en période de correction.\n\n> [!FORMULA]\n\$VaR_{95\%} = \mu - 1.645 \times \sigma\$",
-    tags: ["indices", "CAC 40", "français"],
-    createdAt: Date.now() - 172800000,
-    updatedAt: Date.now() - 86400000,
-  },
-  {
-    id: "4",
-    title: "Bitcoin (BTC-USD)",
-    content: "# Bitcoin (BTC-USD)\n\nPrix actuel: 108,500.00 $\n\n## Analyse technique\n\n### Niveaux clés\n- Résistance: 109,000 $\n- Support: 107,500 $\n\n### Volatilité 30j: 45%\n\n![[BTC_graphique]]\n\n> [!INFO]\nCryptomonnaie reine, suivi de près.\n\n> [!RISK]\nTrès haute volatilité - position sizing strict.\n\n> [!FORMULA]\n$CAGR = \left(\frac{V_f}{V_i}\right)^{1/n} - 1$",
-    tags: ["cryptomonnaie", "Bitcoin", "crypto"],
-    createdAt: Date.now() - 259200000,
-    updatedAt: Date.now() - 172800000,
-  },
+export const VAULT_NOTES: VaultNote[] = [
+  { id: "var", title: "Value-at-Risk (VaR 95%)", tag: "#risque", links: ["Drawdown Maximum", "Ratio de Sharpe"], x: 70, y: 45, calloutType: "RISK", calloutTitle: "Seuil de perte maximale 1J", calloutBody: "Une VaR 95% (1J) de -350 $ indique 95 % de probabilité que la perte sur 24h ne dépasse pas 350 $.", summary: "Estimation statistique de la perte maximale attendue sur un horizon donné au seuil de confiance de 95 %." },
+  { id: "sharpe", title: "Ratio de Sharpe", tag: "#performance", links: ["Value-at-Risk (VaR 95%)", "Corrélation Or vs S&P 500"], x: 215, y: 40, calloutType: "FORMULA", calloutTitle: "Formule rendement / volatilité", calloutBody: "Sharpe = (Rp - Rf) / σp. Au-dessus de 1.5, le rendement excédentaire rémunère efficacement le risque pris.", summary: "Mesure la performance ajustée du risque d'un portefeuille par unité de volatilité." },
+  { id: "drawdown", title: "Drawdown Maximum", tag: "#risque", links: ["Value-at-Risk (VaR 95%)", "PRU & P&L Latent"], x: 75, y: 130, calloutType: "RISK", calloutTitle: "Asymétrie des pertes", calloutBody: "Une baisse de -20 % demande +25 % pour revenir à l'équilibre ; -50 % demande +100 %.", summary: "Recul maximal enregistré entre un sommet historique du capital et le creux suivant." },
+  { id: "correlation", title: "Corrélation Or vs S&P 500", tag: "#macro", links: ["Ratio de Sharpe", "PRU & P&L Latent"], x: 225, y: 125, calloutType: "INFO", calloutTitle: "Diversification défensive", calloutBody: "L'or (GC=F) présente souvent une corrélation faible ou négative lors des tensions sur les actions (^GSPC).", summary: "Mesure la synchronisation entre deux actifs (-1 à +1) pour réduire la variance globale." },
+  { id: "pru", title: "PRU & P&L Latent", tag: "#exécution", links: ["Drawdown Maximum", "Corrélation Or vs S&P 500"], x: 150, y: 85, calloutType: "INFO", calloutTitle: "Valorisation mark-to-market", calloutBody: "P&L Latent = Quantité × (Cours Actuel - PRU). Évolue en temps réel tant que la ligne est ouverte.", summary: "Coût moyen pondéré d'entrée permettant de suivre la plus ou moins-value latente." }
 ];
-
 const CALLOUT_STYLES = {
-  info: "bg-zinc-800/30 border-zinc-700/50",
-  formula: "bg-zinc-800/30 border-zinc-600/50",
-  risk: "bg-zinc-900/40 border-red-500/40",
+  INFO: "border-sky-400 bg-sky-500/10 text-sky-300",
+  FORMULA: "border-violet-400 bg-violet-500/10 text-violet-300",
+  RISK: "border-amber-400 bg-amber-500/10 text-amber-300",
 };
 
-export const ObsidianVault: React.FC<ObsidianVaultProps> = ({
-  userToken,
-  initialNotes = DEFAULT_NOTES,
-}) => {
-  const [notes, setNotes] = useState<Note[]>(initialNotes);
-  const [inputValue, setInputValue] = useState("");
-  const [focusedNote, setFocusedNote] = useState<Note | null>(null);
-  const inputRef = useRef<HTMLTextAreaElement>(null);
+export default function ObsidianVault({ externalTitle }: { externalTitle?: string | null }) {
+  const [openIds, setOpenIds] = useState<string[]>(["var", "sharpe"]);
+  const [activeId, setActiveId] = useState<string>("var");
+  const [showGraph, setShowGraph] = useState<boolean>(true);
 
-  // Add a new note
-  const handleAddNote = useCallback(() => {
-    if (!inputValue.trim()) return;
+  const openNoteByTitle = (title: string) => {
+    const found = VAULT_NOTES.find((n) => n.title.toLowerCase() === title.toLowerCase());
+    if (!found) return;
+    setOpenIds((prev) => (prev.includes(found.id) ? prev : [...prev, found.id]));
+    setActiveId(found.id);
+  };
 
-    const newNote: Note = {
-      id: uuidv4?.() || Math.random().toString(36).substr(2, 9),
-      title: inputValue.trim(),
-      content: "",
-      tags: [],
-      createdAt: Date.now(),
-      updatedAt: Date.now(),
-    };
+  useEffect(() => {
+    if (externalTitle) openNoteByTitle(externalTitle);
+  }, [externalTitle]);
 
-    setNotes((prev) => [...prev, newNote]);
-    setInputValue("");
-  }, []);
-
-  // Delete a note
-  const handleDeleteNote = useCallback(
-    (id: string) => {
-      setNotes((prev) => prev.filter((note) => note.id !== id));
-    },
-    []
-  );
-
-  // Toggle focus on note
-  const handleFocusNote = useCallback(
-    (note: Note) => {
-      setFocusedNote(note);
-    },
-    []
-  );
-
-  // Open note content for editing
-  const handleEditNote = useCallback(
-    (note: Note) => {
-      setInputValue(note.title);
-      setFocusedNote(note);
-    },
-    []
-  );
-
-  // Handle wiki link click
-  const handleWikiLink = useCallback(
-    (target: string) => {
-      // Navigate to note with matching title or tag
-      const matchedNote = notes.find(
-        (note) => note.title.toLowerCase().includes(target.toLowerCase())
-      );
-      if (matchedNote) {
-        handleFocusNote(matchedNote);
-      }
-    },
-    [notes]
-  );
-
-  // Parse wikilinks from content
-  const parseWikilinks = useCallback(
-    (content: string): WikiLink[] => {
-      const links: WikiLink[] = [];
-      const wikilinkRegex = /\[\[([^\]]+)\]\]/g;
-      let match;
-
-      while ((match = wikilinkRegex.exec(content)) !== null) {
-        const fullMatch = match[1];
-        const parts = fullMatch.split("|");
-        const target = parts[0].trim();
-        const display = parts.length > 1 ? parts[1].trim() : target;
-        links.push({ target, display });
-      }
-
-      return links;
-    },
-    []
-  );
-
-  // Render a callout based on type
-  const renderCallout = useCallback(
-    (type: keyof typeof CALLOUT_STYLES, children: React.ReactNode) => {
-      const styleClass = CALLOUT_STYLES[type];
-      return (
-        <div
-          className={`p-4 rounded border ${styleClass} mb-4 flex items-start`}
-        >
-          <svg
-            className="w-3 h-3 flex-shrink-0 mr-2"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d={type === "info"
-                ? "M8.23 5h7.53a2.25 2.25 0 012.07 2.05 2.25 2.25 0 002.07 2.12v9.58a2.25 2.25 0 01-2.07 2.12 2.25 2.25 0 00-2.07 2.06H8.23a2.25 2.25 0 00-2.07 2.05 2.25 2.25 0 01-2.07-2.05v-9.58a2.25 2.25 0 012.07-2.12zm-.73-4.37a2.25 2.25 0 012.07 2.12v9.58a2.25 2.25 0 01-2.07 2.12 2.25 2.25 0 00-2.07-2.12H8.23a2.25 2.25 0 00-2.07-2.06 2.25 2.25 0 012.07-2.06v-9.58zm8.76 10H9.53m4.87 0a2.25 2.25 0 110 4.5h.01m0-4.5a2.25 2.25 0 00-2.25-2.25h-.01m8.66-4.5H15.78a2.25 2.25 0 00-2.25-2.25v-.01m8.66 4.5H15.78a2.25 2.25 0 100 4.5h-.01"
-              />
-            </svg>
-            <span className="text-zinc-400 text-sm font-medium">{type
-              .toUpperCase()
-              .replace("info", "INFO")
-              .replace("formula", "FORMULA")
-              .replace("risk", "RISK")}</span>
-          </svg>
-          <span className="text-zinc-300 flex-1">{children}</span>
-        </div>
-      );
-    },
-    []
-  );
-
-  // Render a note
-  const renderNote = useCallback(
-    (note: Note) => {
-      // Parse wikilinks in content
-      const wikilinks = parseWikilinks(note.content);
-
-      return (
-        <div
-          key={note.id}
-          className="p-4 rounded-lg bg-zinc-900 border border-zinc-700 mb-4 hover:border-zinc-600 transition-colors cursor-pointer"
-          onClick={() => handleFocusNote(note)}
-        >
-          <div className="flex items-start justify-between">
-            <div className="flex-1">
-              <h4 className="text-zinc-100 text-sm font-medium truncate">
-                {note.title}
-              </h4>
-              <p className="text-zinc-500 text-xs line-clamp-2">
-                {note.content.substring(0, 200)}...
-              </p>
-            </div>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                handleDeleteNote(note.id);
-              }}
-              className="text-zinc-500 text-xs hover:text-red-400"
-              aria-label="Supprimer la fiche"
-            >
-              ⨉
-            </button>
-          </div>
-
-          {/* Render callouts within note content */}
-          <div className="mt-3 space-y-3">
-            {note.content.split(/(> !\[!\[A-Z\]\])/).map((part, index) => {
-              // Simple detection of callout patterns
-              const trimmed = part.trim();
-              if (trimmed.startsWith("> [!INFO]")) {
-                return renderCallout("info", (
-                  <div dangerouslySetInnerHTML={{ __html: trimmed.replace("> [!INFO]", "").trim() }} />
-                ));
-              }
-              if (trimmed.startsWith("> [!FORMULA]")) {
-                return renderCallout("formula", (
-                  <div dangerouslySetInnerHTML={{ __html: trimmed.replace("> [!FORMULA]", "").trim() }} />
-                ));
-              }
-              if (trimmed.startsWith("> [!RISK]")) {
-                return renderCallout("risk", (
-                  <div dangerouslySetInnerHTML={{ __html: trimmed.replace("> [!RISK]", "").trim() }} />
-                ));
-              }
-              return part;
-            })}
-          </div>
-
-          {/* Render wikilinks as clickable tags */}
-          {wikilinks.length > 0 && (
-            <div className="mt-2 pt-2 border-t border-zinc-800/30">
-              <p className="text-zinc-500 text-xs mb-1">Liens:</p>
-              <div className="flex flex-wrap gap-1">
-                {wikilinks.map((link) => (
-                  <span
-                    key={link.target}
-                    className="text-zinc-400 text-xs capitalize rounded-full px-2 py-0.5 hover:text-zinc-100 hover:bg-zinc-800 transition-colors"
-                    onClick={() => handleWikiLink(link.target)}
-                  >
-                    {link.display || link.target}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      );
-    },
-    [notes, parseWikilinks, renderCallout, handleFocusNote, handleDeleteNote, handleWikiLink]
-  );
-
-  // Render the new note input form
-  const renderNewNoteForm = useCallback(() => {
-    return (
-      <div className="p-4 border-t border-zinc-800/20 bg-zinc-950/50 mb-4">
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                handleAddNote();
-              }
-            }}
-            className="flex-1 bg-zinc-800 rounded border border-zinc-700 px-3 py-2 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-500 focus:border-zinc-500"
-            placeholder="Créer une nouvelle fiche..."
-            ref={inputRef}
-          />
-          <button
-            onClick={handleAddNote}
-            className="bg-zinc-700 text-zinc-100 rounded px-4 py-2 text-sm hover:bg-zinc-600 transition-colors"
-          >
-            Créer
-          </button>
-        </div>
-      </div>
-    );
-  }, [inputValue, handleAddNote]);
+  const note = VAULT_NOTES.find((n) => n.id === activeId) || VAULT_NOTES[0];
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      {/* Header */}
-      <header className="flex items-center justify-between px-6 py-3 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-sm">
-        <div className="flex items-center gap-3">
-          <svg
-            className="w-6 h-6 text-zinc-500"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2h-2m2-4H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2h-2"
-            />
+    <div className="bg-[#0d0f14] border border-zinc-800 rounded-xl overflow-hidden">
+      <div className="flex items-center justify-between px-3 py-2 bg-[#090b0f] border-b border-zinc-800 gap-2">
+        <div className="flex items-center gap-1.5 overflow-x-auto">
+          {openIds.map((id) => {
+            const item = VAULT_NOTES.find((n) => n.id === id);
+            if (!item) return null;
+            return (
+              <button key={id} type="button" onClick={() => setActiveId(id)}
+                className={`px-2.5 py-1 rounded text-xs cursor-pointer ${id === note.id ? "bg-[#171b24] text-violet-300 border border-violet-500/30" : "text-zinc-400"}`}>
+                {item.title}
+              </button>
+            );
+          })}
+        </div>
+        <button type="button" onClick={() => setShowGraph((v) => !v)}
+          className="text-[11px] font-mono px-2 py-1 rounded bg-violet-500/15 text-violet-300 border border-violet-500/30 cursor-pointer shrink-0">
+          {showGraph ? "Masquer Graphe" : "Graphe"}
+        </button>
+      </div>
+      <div className="p-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 className="text-base font-semibold text-zinc-100">{note.title}</h3>
+          <span className="text-[11px] font-mono text-violet-400">{note.tag}</span>
+        </div>
+        <p className="text-xs text-zinc-300 leading-relaxed">{note.summary}</p>
+        <div className={`p-3 rounded-lg border-l-4 ${CALLOUT_STYLES[note.calloutType]}`}>
+          <div className="text-[11px] font-mono font-semibold">[!{note.calloutType}] {note.calloutTitle}</div>
+          <p className="text-xs text-zinc-200 mt-1">{note.calloutBody}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {note.links.map((link) => (
+            <button key={link} type="button" onClick={() => openNoteByTitle(link)}
+              className="text-xs font-mono px-2 py-1 rounded bg-violet-500/10 hover:bg-violet-500/20 text-violet-300 border border-violet-500/25 cursor-pointer">
+              [[{link}]]
+            </button>
+          ))}
+        </div>
+        {showGraph && (
+          <svg viewBox="0 0 300 165" className="w-full h-36 bg-[#080a0e] rounded-lg border border-zinc-800">
+            {VAULT_NOTES.map((src) => src.links.map((t) => {
+              const dst = VAULT_NOTES.find((n) => n.title === t);
+              return dst ? <line key={`${src.id}-${dst.id}`} x1={src.x} y1={src.y} x2={dst.x} y2={dst.y} stroke="rgba(139,92,246,0.3)" strokeWidth="1.2" /> : null;
+            }))}
+            {VAULT_NOTES.map((n) => (
+              <g key={n.id} onClick={() => openNoteByTitle(n.title)} className="cursor-pointer">
+                <circle cx={n.x} cy={n.y} r={n.id === note.id ? 7 : 5} fill={n.id === note.id ? "#a78bfa" : "#34d399"} />
+                <text x={n.x} y={n.y + 15} textAnchor="middle" fill="#a1a1aa" fontSize="8" fontFamily="monospace">{n.title.split(" ")[0]}</text>
+              </g>
+            ))}
           </svg>
-          <span className="text-zinc-300 font-semibold text-xs tracking-wide uppercase">Veralis Vault</span>
-        </div>
-        <div className="hidden md:flex items-center gap-2">
-          <button
-            onClick={handleAddNote}
-            className="px-4 py-2 text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 rounded transition-colors"
-            aria-label="Nouvelle fiche"
-          >
-            + Nouvelle fiche
-          </button>
-        </div>
-      </header>
-
-      {/* Notes grid */}
-      <main className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {notes.map((note) => renderNote(note))}
-      </main>
-
-      {/* New note form at bottom */}
-      {renderNewNoteForm()}
+        )}
+      </div>
     </div>
   );
-};
-
-// Helper to generate UUID (fallback if uuidv4 not available)
-function uuidv4() {
-  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-    const r = (Math.random() * 16) | 0;
-    const v = c === "x" ? r : (r & 0x3) | 0x8;
-    return v.toString(16);
-  });
 }
-
-export default ObsidianVault;
